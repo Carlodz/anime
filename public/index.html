@@ -10,13 +10,13 @@
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="mark" href="/"><img src="logo.png" alt="">S<b>P</b>EED<b>ING</b></a>
+  <a class="mark" href="/"><img src="logo.png" alt=""><span>S<b>P</b>EED<b>ING</b></span></a>
   <div class="nav-r"><button class="lang" id="lang" aria-label="Language">EN</button><a class="pill off" id="dl2" href="/download/latest" data-i="dl"></a></div>
 </div></nav>
 
-<main class="wrap">
+<div class="stage"><div class="wrap">
   <div class="hero">
-    <img src="hero.gif" alt="" width="480" height="500">
+    <div class="hero-text">
     <h1 data-i="h1"></h1>
     <p class="lead" data-i="lead"></p>
     <a class="cta off" id="dl" href="/download/latest">
@@ -25,7 +25,31 @@
     </a>
     <p class="meta" id="meta"></p>
     <details class="sha" id="sha" hidden><summary data-i="chk"></summary><code id="h"></code></details>
+    </div>
+    <img src="hero.gif" alt="" width="480" height="500">
   </div>
+</div></div>
+
+<main class="wrap">
+  <section class="gallery" id="gallery" hidden>
+    <div id="vids" hidden>
+      <h2 data-i="vidT"></h2>
+      <div class="vgrid" id="vgrid"></div>
+    </div>
+    <div id="shots" hidden>
+      <h2 data-i="galT"></h2>
+      <div class="strip" id="strip"></div>
+    </div>
+  </section>
+
+  <section class="steps">
+    <h2 data-i="stT"></h2>
+    <div class="grid3">
+      <div class="step"><span class="n">1</span><h3 data-i="s1t"></h3><p data-i="s1d"></p></div>
+      <div class="step"><span class="n">2</span><h3 data-i="s2t"></h3><p data-i="s2d"></p></div>
+      <div class="step"><span class="n">3</span><h3 data-i="s3t"></h3><p data-i="s3d"></p></div>
+    </div>
+  </section>
 
   <div class="list" id="list" hidden>
     <h2 data-i="verT"></h2>
@@ -33,11 +57,17 @@
   </div>
 </main>
 <footer>SPEEDING by CARLODZ</footer>
+<dialog id="lb" aria-label="Screenshot">
+  <button class="lb-x" id="lbx" aria-label="Close">✕</button>
+  <button class="lb-n lb-p" id="lbp" aria-label="Previous">‹</button>
+  <img id="lbi" alt="">
+  <button class="lb-n lb-nx" id="lbn" aria-label="Next">›</button>
+</dialog>
 <script>
 const T={
-ar:{h1:"حمّل SPEEDING لويندوز",lead:"حمّل آخر نسخة وثبّتها.",dl:"تحميل",verT:"كل الإصدارات",none:"لا يوجد إصدار بعد",chk:"التحقق من الملف (SHA-256)",dls:"تحميل"},
-en:{h1:"Download SPEEDING for Windows",lead:"Get the latest version and install it.",dl:"Download",verT:"All releases",none:"No release yet",chk:"Verify file (SHA-256)",dls:"downloads"}};
-let lang=localStorage.getItem('lang')||'ar',rel=[];
+ar:{stT:"التثبيت في 3 خطوات",s1t:"حمّل الملف",s1d:"اضغط زر التحميل واحفظ الملف على جهازك.",s2t:"شغّل المثبّت",s2d:"افتح الملف المحمّل ووافق على تشغيله في ويندوز.",s3t:"افتح SPEEDING",s3d:"بعد التثبيت شغّل البرنامج من قائمة ابدأ.",h1:"حمّل SPEEDING لويندوز",lead:"حمّل آخر نسخة وثبّتها.",dl:"تحميل",verT:"كل الإصدارات",none:"لا يوجد إصدار بعد",chk:"التحقق من الملف (SHA-256)",dls:"تحميل",vidT:"شاهد البرنامج",galT:"لقطات من البرنامج"},
+en:{stT:"Install in 3 steps",s1t:"Download the file",s1d:"Press the download button and save the file to your PC.",s2t:"Run the installer",s2d:"Open the downloaded file and allow it to run in Windows.",s3t:"Open SPEEDING",s3d:"After installing, launch it from the Start menu.",h1:"Download SPEEDING for Windows",lead:"Get the latest version and install it.",dl:"Download",verT:"All releases",none:"No release yet",chk:"Verify file (SHA-256)",dls:"downloads",vidT:"Watch the app",galT:"Screenshots"}};
+let media=[],lang=localStorage.getItem('lang')||'ar',rel=[];
 const mb=n=>(n/1048576).toFixed(1)+' MB';
 const fmt=d=>new Date(d).toLocaleDateString(lang==='ar'?'ar-DZ':'en-GB',{year:'numeric',month:'short',day:'numeric'});
 function render(){
@@ -60,6 +90,32 @@ function render(){
   });
 }
 document.getElementById('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('lang',lang);render()};
+
+/* ---- gallery ---- */
+const imgs=()=>media.filter(m=>m.kind==='image'),vids=()=>media.filter(m=>m.kind==='video');
+let cur=0;const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
+function show(i){const a=imgs();cur=(i+a.length)%a.length;lbi.src='/media/'+a[cur].id}
+function buildGallery(){
+  const I=imgs(),V=vids(),g=document.getElementById('vgrid'),st=document.getElementById('strip');
+  document.getElementById('gallery').hidden=!media.length;
+  document.getElementById('vids').hidden=!V.length;
+  document.getElementById('shots').hidden=!I.length;
+  g.replaceChildren();st.replaceChildren();
+  V.forEach(v=>{const el=document.createElement('video');el.src='/media/'+v.id;el.controls=true;el.preload='metadata';el.playsInline=true;g.append(el)});
+  g.classList.toggle('one',V.length===1);
+  I.forEach((m,i)=>{
+    const b=document.createElement('button');b.className='shot';b.type='button';
+    const im=document.createElement('img');im.src='/media/'+m.id;im.alt='';im.loading='lazy';
+    b.append(im);b.onclick=()=>{show(i);lb.showModal()};st.append(b);
+  });
+}
+document.getElementById('lbx').onclick=()=>lb.close();
+document.getElementById('lbp').onclick=()=>show(cur+(document.documentElement.dir==='rtl'?1:-1));
+document.getElementById('lbn').onclick=()=>show(cur+(document.documentElement.dir==='rtl'?-1:1));
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('close',()=>{lbi.removeAttribute('src')});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')document.getElementById('lbp').click();if(e.key==='ArrowRight')document.getElementById('lbn').click()});
+fetch('/api/media').then(r=>r.json()).then(d=>{media=Array.isArray(d)?d:[];buildGallery()}).catch(()=>{});
 render();
 fetch('/api/releases').then(r=>r.json()).then(d=>{rel=Array.isArray(d)?d:[];render()}).catch(()=>{});
 </script>

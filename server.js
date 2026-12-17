@@ -77,7 +77,20 @@ async function init() {
       release_id int references releases(id) on delete cascade,
       idx int not null,
       data bytea not null,
-      primary key(release_id, idx));`);
+      primary key(release_id, idx));
+    create table if not exists media(
+      id serial primary key,
+      kind text not null,
+      filename text not null,
+      mime text not null,
+      size bigint not null default 0,
+      ready boolean not null default false,
+      created_at timestamptz not null default now());
+    create table if not exists media_chunks(
+      media_id int references media(id) on delete cascade,
+      idx int not null,
+      data bytea not null,
+      primary key(media_id, idx));`);
 }
 
 const cols = 'id,version,notes,filename,size,sha256,downloads,created_at';
@@ -158,6 +171,108 @@ app.post('/api/admin/upload', needAdmin, (req, res) => {
 });
 app.delete('/api/admin/releases/:id', needAdmin, async (req, res) => {
   await pool.query('delete from releases where id=$1', [req.params.id]);
+  res.json({ ok: true });
+});
+
+/* ---------- media (screenshots + videos) ---------- */
+const MEDIA_TYPES = {
+  png: ['image', 'image/png'], jpg: ['image', 'image/jpeg'], jpeg: ['image', 'image/jpeg'],
+  webp: ['image', 'image/webp'], gif: ['image', 'image/gif'],
+  mp4: ['video', 'video/mp4'], webm: ['video', 'video/webm'],
+};
+const MAX_IMAGE = 15 * 1024 * 1024;
+const MAX_VIDEO = 200 * 1024 * 1024;
+
+app.get('/api/media', async (req, res) => {
+  try {
+    const { rows } = await pool.query("select id,kind,filename,mime,size,created_at from media where ready order by id asc");
+    res.json(rows);
+  } catch (e) { console.error(e); res.status(500).json({ error: 'db' }); }
+});
+
+app.get('/media/:id(\\d+)', async (req, res) => {
+  try {
+    const { rows: r } = await pool.query('select id,mime,size from media where ready and id=$1', [req.params.id]);
+    const row = r[0];
+    if (!row) return res.status(404).send('Not found');
+    const size = Number(row.size);
+    let start = 0, end = size - 1, status = 200;
+    const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    if (m && (m[1] || m[2])) {
+      if (m[1] === '') start = Math.max(0, size - Number(m[2]));
+      else { start = Number(m[1]); if (m[2] !== '') end = Math.min(Number(m[2]), size - 1); }
+      if (start > end || start >= size) {
+        res.status(416).setHeader('Content-Range', 'bytes */' + size);
+        return res.end();
+      }
+      status = 206;
+    }
+    res.status(status);
+    res.setHeader('Content-Type', row.mime);
+    res.setHeader('Accept-Ranges', 'bytes');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    res.setHeader('Content-Length', end - start + 1);
+    if (status === 206) res.setHeader('Content-Range', `bytes ${start}-${end}/${size}`);
+    let closed = false;
+    req.on('close', () => { closed = true; });
+    let pos = start;
+    for (let i = Math.floor(start / CHUNK); pos <= end && !closed; i++) {
+      const { rows } = await pool.query('select data from media_chunks where media_id=$1 and idx=$2', [row.id, i]);
+      if (!rows.length) break;
+      const buf = rows[0].data, cs = i * CHUNK;
+      const to = Math.min(buf.length, end - cs + 1);
+      if (!res.write(buf.subarray(pos - cs, to))) await new Promise((ok) => res.once('drain', ok));
+      pos = cs + to;
+    }
+    res.end();
+  } catch (e) { console.error(e); res.destroy(); }
+});
+
+// one file per request (the admin page uploads them one by one)
+app.post('/api/admin/media', needAdmin, (req, res) => {
+  let bb;
+  try { bb = Busboy({ headers: req.headers, limits: { fileSize: MAX_VIDEO, files: 1 } }); }
+  catch { return res.status(400).json({ error: 'bad request' }); }
+  let job = null, createdId = null, bad = '';
+  bb.on('file', (name, file, info) => {
+    const filename = path.basename(info.filename || 'file').replace(/[^\w.\- ]/g, '_');
+    const ext = (filename.split('.').pop() || '').toLowerCase();
+    const type = MEDIA_TYPES[ext];
+    if (!type) { bad = 'allowed: png jpg webp gif mp4 webm'; file.resume(); return; }
+    const [kind, mime] = type;
+    const limit = kind === 'image' ? MAX_IMAGE : MAX_VIDEO;
+    job = (async () => {
+      const ins = await pool.query('insert into media(kind,filename,mime) values($1,$2,$3) returning id', [kind, filename, mime]);
+      const id = (createdId = ins.rows[0].id);
+      let pending = Buffer.alloc(0), idx = 0, total = 0;
+      const put = (b) => pool.query('insert into media_chunks(media_id,idx,data) values($1,$2,$3)', [id, idx++, b]);
+      for await (const c of file) {
+        total += c.length;
+        if (total > limit) { file.resume(); throw new Error('file too large'); }
+        pending = pending.length ? Buffer.concat([pending, c]) : c;
+        while (pending.length >= CHUNK) { await put(pending.subarray(0, CHUNK)); pending = pending.subarray(CHUNK); }
+      }
+      if (file.truncated) throw new Error('file too large');
+      if (pending.length) await put(pending);
+      await pool.query('update media set size=$2, ready=true where id=$1', [id, total]);
+      return id;
+    })();
+    job.catch(() => {});
+  });
+  bb.on('close', async () => {
+    if (!job) return res.status(400).json({ error: bad || 'no file' });
+    try { res.json({ ok: true, id: await job }); }
+    catch (e) {
+      console.error(e);
+      if (createdId) pool.query('delete from media where id=$1', [createdId]).catch(() => {});
+      res.status(500).json({ error: e.message });
+    }
+  });
+  req.pipe(bb);
+});
+app.delete('/api/admin/media/:id', needAdmin, async (req, res) => {
+  await pool.query('delete from media where id=$1', [req.params.id]);
   res.json({ ok: true });
 });
 

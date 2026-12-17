@@ -16,3 +16,9 @@ npm start
 2. Render → New → Blueprint → choose the repo (uses `render.yaml`: web service + Postgres).
 3. When asked, set `ADMIN_PASSWORD`.
 4. Open `https://<your-app>.onrender.com/admin`, log in, upload the EXE.
+
+## Screenshots & video
+In `/admin` → "صور وفيديو البرنامج": upload png/jpg/webp/gif (max 15 MB) and mp4/webm (max 200 MB).
+They are stored in Postgres (`media`, `media_chunks`), streamed with HTTP Range support (so video seeks work),
+and shown on the home page (video player + screenshots strip with lightbox). Delete them from the same panel.
+Tip: compress the video (H.264 mp4, ~720p) to save database space.
