@@ -10,20 +10,36 @@
 </head>
 <body>
 <div class="hero">
-  <div class="sky" aria-hidden="true"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i></div>
+  <div class="lines" aria-hidden="true"></div>
   <nav><div class="wrap">
     <a class="mark" href="/"><img src="logo.png" alt=""><span>S<b>P</b>EED<b>ING</b></span></a>
     <div class="links"><a href="#steps" data-i="stT"></a><a href="#ext" data-i="extT"></a><a href="#all" data-i="verT"></a></div>
     <div class="nav-r"><button class="lang" id="lang" aria-label="Language">EN</button><a class="pill off" id="dl2" href="/download/latest" data-i="dl"></a></div>
   </div></nav>
-  <div class="wrap"><div class="copy">
-    <h1 data-i="h1"></h1>
-    <p class="lead" data-i="lead"></p>
-    <a class="cta off" id="dl" href="/download/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><span data-i="dl"></span></a>
-    <p class="meta" id="meta"></p>
-    <details class="sha" id="sha" hidden><summary data-i="chk"></summary><code id="h"></code></details>
-  </div></div>
-  <div class="deckwrap"><div class="beam" aria-hidden="true"></div><div class="deck" id="deck"><div class="gauge"><img src="hero.gif" alt="SPEEDING"></div></div></div>
+  <div class="wrap hero-grid">
+    <div class="copy">
+      <span class="tag"><i></i>Windows</span>
+      <h1 data-i="h1"></h1>
+      <p class="lead" data-i="lead"></p>
+      <div class="actions">
+        <a class="cta off" id="dl" href="/download/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><span data-i="dl"></span></a>
+        <p class="meta" id="meta"></p>
+        <p class="count" id="cnt" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><b id="cn"></b> <span id="cl"></span></p>
+      </div>
+      <details class="sha" id="sha" hidden><summary data-i="chk"></summary><code id="h"></code></details>
+    </div>
+    <div class="deckwrap"><div class="deck" id="deck">
+      <svg class="gauge" viewBox="0 0 400 400" role="img" aria-label="SPEEDING">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#b9b3ff"/><stop offset="1" stop-color="#5b4bff"/></linearGradient>
+        </defs>
+        <path class="ticks" pathLength="100" d="M74.1 325.9A178 178 0 1 1 325.9 325.9"/>
+        <path class="track" pathLength="100" d="M101 299A140 140 0 1 1 299 299"/>
+        <path class="fill" pathLength="100" d="M101 299A140 140 0 1 1 299 299"/>
+        <g class="needle"><path d="M200 186L334 200L200 214Q184 200 200 186Z"/><circle cx="200" cy="200" r="30"/><circle cx="200" cy="200" r="11" class="hub"/></g>
+      </svg>
+    </div></div>
+  </div>
 </div>
 
 <main class="wrap">
@@ -76,7 +92,11 @@ function render(){
   document.getElementById('lang').textContent=lang==='ar'?'EN':'العربية';
   document.getElementById('dl').classList.toggle('off',!L);
   document.getElementById('dl2').classList.toggle('off',!L);
-  document.getElementById('meta').textContent=L?'v'+L.version+' · '+mb(L.size)+' · Windows':t.none;
+  document.getElementById('meta').classList.toggle('win',!!L);document.getElementById('meta').textContent=L?'v'+L.version+' · '+mb(L.size)+' · Windows':t.none;
+  const tot=rel.reduce((a,r)=>a+(+r.downloads||0),0);
+  document.getElementById('cnt').hidden=!(L&&tot>0);
+  document.getElementById('cn').textContent=tot.toLocaleString(lang==='ar'?'ar-DZ':'en-US');
+  document.getElementById('cl').textContent=t.dls;
   document.getElementById('sha').hidden=!(L&&L.sha256);
   if(L&&L.sha256)document.getElementById('h').textContent=L.sha256;
   document.getElementById('ext').hidden=!ext.length;
@@ -86,7 +106,7 @@ function render(){
   rel.forEach(r=>{
     const d=document.createElement('div');d.className='row';
     const v=document.createElement('span');v.className='v';v.textContent='v'+r.version;
-    const i=document.createElement('span');i.className='i';i.textContent=[fmt(r.created_at),mb(r.size),r.notes].filter(Boolean).join(' · ');
+    const i=document.createElement('span');i.className='i';i.textContent=[fmt(r.created_at),mb(r.size),r.downloads>0?r.downloads.toLocaleString()+' ↓':'',r.notes].filter(Boolean).join(' · ');
     const a=document.createElement('a');a.href='/download/'+r.id;a.textContent=t.dl;
     d.append(v,i,a);rows.append(d);
   });
@@ -106,7 +126,7 @@ function buildGallery(){
   V.forEach(v=>{const el=document.createElement('video');el.src='/media/'+v.id;el.controls=true;el.preload='metadata';el.playsInline=true;g.append(el)});
   g.classList.toggle('one',V.length===1);
   const dk=document.getElementById('deck');
-  if(I[0]){const im=document.createElement('img');im.src='/media/'+I[0].id;im.alt='';dk.replaceChildren(im)}
+  if(I[0]){const im=document.createElement('img');im.src='/media/'+I[0].id;im.alt='';dk.replaceChildren(im);dk.classList.add('shot-on')}
   I.forEach((m,i)=>{
     const b=document.createElement('button');b.className='shot';b.type='button';
     const im=document.createElement('img');im.src='/media/'+m.id;im.alt='';im.loading='lazy';
