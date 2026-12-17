@@ -27,8 +27,10 @@
       <input id="ver" dir="ltr">
       <label for="notes">ملاحظات الإصدار</label>
       <textarea id="notes" rows="3"></textarea>
-      <label for="file">الملف (.exe / .msi / .zip)</label>
-      <input id="file" type="file" accept=".exe,.msi,.zip">
+      <label for="kind">نوع الملف</label>
+      <select id="kind"><option value="app">البرنامج (.exe / .msi / .zip)</option><option value="extension">الإضافة (.zip / .crx / .7z)</option></select>
+      <label for="file">الملف</label>
+      <input id="file" type="file" accept=".exe,.msi,.zip,.crx,.7z">
       <progress id="bar" value="0" max="100" hidden></progress>
       <button class="btn" id="up">رفع</button>
       <p class="msg" id="umsg"></p>
@@ -66,7 +68,7 @@ async function list(){
   d.forEach(r=>{
     const tr=document.createElement('tr');
     const c=t=>{const td=document.createElement('td');td.textContent=t;tr.append(td);return td};
-    c('v'+r.version);c(r.filename);c(mb(r.size));c(r.downloads+' ↓');
+    c((r.kind==='extension'?'🧩 ':'💻 ')+'v'+r.version);c(r.filename);c(mb(r.size));c(r.downloads+' ↓');
     const td=document.createElement('td'),x=document.createElement('button');
     x.className='btn del';x.textContent='حذف';
     x.onclick=async()=>{if(confirm('حذف v'+r.version+' ؟')){await fetch('/api/admin/releases/'+r.id,{method:'DELETE'});list()}};
@@ -82,7 +84,7 @@ $('out').onclick=async()=>{await fetch('/api/logout',{method:'POST'});load()};
 $('up').onclick=()=>{
   const f=$('file').files[0],v=$('ver').value.trim();
   if(!f||!v){$('umsg').textContent='حط رقم الإصدار واختر الملف';return}
-  const fd=new FormData();fd.append('version',v);fd.append('notes',$('notes').value);fd.append('file',f);
+  const fd=new FormData();fd.append('version',v);fd.append('notes',$('notes').value);fd.append('kind',$('kind').value);fd.append('file',f);
   const x=new XMLHttpRequest();x.open('POST','/api/admin/upload');
   $('bar').hidden=false;$('up').disabled=true;$('umsg').textContent='';
   x.upload.onprogress=e=>{if(e.lengthComputable)$('bar').value=e.loaded/e.total*100};

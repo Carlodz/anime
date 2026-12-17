@@ -31,6 +31,14 @@
 </div></div>
 
 <main class="wrap">
+  <section class="ext" id="ext" hidden>
+    <h2 data-i="extT"></h2>
+    <p data-i="extD"></p>
+    <a class="cta" href="/download/latest-extension"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><span data-i="extB"></span></a>
+    <p class="meta" id="extm"></p>
+    <ol><li data-i="e1"></li><li data-i="e2"></li><li data-i="e3"></li></ol>
+  </section>
+
   <section class="gallery" id="gallery" hidden>
     <div id="vids" hidden>
       <h2 data-i="vidT"></h2>
@@ -65,9 +73,9 @@
 </dialog>
 <script>
 const T={
-ar:{stT:"التثبيت في 3 خطوات",s1t:"حمّل الملف",s1d:"اضغط زر التحميل واحفظ الملف على جهازك.",s2t:"شغّل المثبّت",s2d:"افتح الملف المحمّل ووافق على تشغيله في ويندوز.",s3t:"افتح SPEEDING",s3d:"بعد التثبيت شغّل البرنامج من قائمة ابدأ.",h1:"حمّل SPEEDING لويندوز",lead:"حمّل آخر نسخة وثبّتها.",dl:"تحميل",verT:"كل الإصدارات",none:"لا يوجد إصدار بعد",chk:"التحقق من الملف (SHA-256)",dls:"تحميل",vidT:"شاهد البرنامج",galT:"لقطات من البرنامج"},
-en:{stT:"Install in 3 steps",s1t:"Download the file",s1d:"Press the download button and save the file to your PC.",s2t:"Run the installer",s2d:"Open the downloaded file and allow it to run in Windows.",s3t:"Open SPEEDING",s3d:"After installing, launch it from the Start menu.",h1:"Download SPEEDING for Windows",lead:"Get the latest version and install it.",dl:"Download",verT:"All releases",none:"No release yet",chk:"Verify file (SHA-256)",dls:"downloads",vidT:"Watch the app",galT:"Screenshots"}};
-let media=[],lang=localStorage.getItem('lang')||'ar',rel=[];
+ar:{stT:"التثبيت في 3 خطوات",s1t:"حمّل الملف",s1d:"اضغط زر التحميل واحفظ الملف على جهازك.",s2t:"شغّل المثبّت",s2d:"افتح الملف المحمّل ووافق على تشغيله في ويندوز.",s3t:"افتح SPEEDING",s3d:"بعد التثبيت شغّل البرنامج من قائمة ابدأ.",h1:"حمّل SPEEDING لويندوز",lead:"حمّل آخر نسخة وثبّتها.",dl:"تحميل",verT:"كل الإصدارات",none:"لا يوجد إصدار بعد",chk:"التحقق من الملف (SHA-256)",dls:"تحميل",vidT:"شاهد البرنامج",galT:"لقطات من البرنامج",extT:"إضافة المتصفح",extD:"ثبّت إضافة SPEEDING على متصفحك.",extB:"تحميل الإضافة",e1:"حمّل الملف وفك ضغطه إذا كان مضغوطاً.",e2:"افتح صفحة الإضافات في متصفحك (chrome://extensions) وفعّل وضع المطوّر.",e3:"اضغط «تحميل إضافة غير مضغوطة» واختر مجلد الإضافة."},
+en:{stT:"Install in 3 steps",s1t:"Download the file",s1d:"Press the download button and save the file to your PC.",s2t:"Run the installer",s2d:"Open the downloaded file and allow it to run in Windows.",s3t:"Open SPEEDING",s3d:"After installing, launch it from the Start menu.",h1:"Download SPEEDING for Windows",lead:"Get the latest version and install it.",dl:"Download",verT:"All releases",none:"No release yet",chk:"Verify file (SHA-256)",dls:"downloads",vidT:"Watch the app",galT:"Screenshots",extT:"Browser extension",extD:"Install the SPEEDING extension in your browser.",extB:"Download extension",e1:"Download the file and unzip it if it is compressed.",e2:"Open your browser\u2019s extensions page (chrome://extensions) and turn on Developer mode.",e3:"Click “Load unpacked” and choose the extension folder."}};
+let ext=[],media=[],lang=localStorage.getItem('lang')||'ar',rel=[];
 const mb=n=>(n/1048576).toFixed(1)+' MB';
 const fmt=d=>new Date(d).toLocaleDateString(lang==='ar'?'ar-DZ':'en-GB',{year:'numeric',month:'short',day:'numeric'});
 function render(){
@@ -79,6 +87,8 @@ function render(){
   document.getElementById('meta').textContent=L?'v'+L.version+' · '+mb(L.size)+' · Windows':t.none;
   document.getElementById('sha').hidden=!(L&&L.sha256);
   if(L&&L.sha256)document.getElementById('h').textContent=L.sha256;
+  document.getElementById('ext').hidden=!ext.length;
+  if(ext[0])document.getElementById('extm').textContent='v'+ext[0].version+' · '+mb(ext[0].size);
   document.getElementById('list').hidden=rel.length<2;
   const rows=document.getElementById('rows');rows.replaceChildren();
   rel.forEach(r=>{
@@ -117,7 +127,7 @@ lb.addEventListener('close',()=>{lbi.removeAttribute('src')});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')document.getElementById('lbp').click();if(e.key==='ArrowRight')document.getElementById('lbn').click()});
 fetch('/api/media').then(r=>r.json()).then(d=>{media=Array.isArray(d)?d:[];buildGallery()}).catch(()=>{});
 render();
-fetch('/api/releases').then(r=>r.json()).then(d=>{rel=Array.isArray(d)?d:[];render()}).catch(()=>{});
+fetch('/api/releases').then(r=>r.json()).then(d=>{d=Array.isArray(d)?d:[];rel=d.filter(r=>r.kind!=='extension');ext=d.filter(r=>r.kind==='extension');render()}).catch(()=>{});
 </script>
 </body>
 </html>

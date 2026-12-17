@@ -70,6 +70,7 @@ async function init() {
       filename text not null,
       size bigint not null default 0,
       sha256 text,
+      kind text not null default 'app',
       downloads int not null default 0,
       ready boolean not null default false,
       created_at timestamptz not null default now());
@@ -90,10 +91,11 @@ async function init() {
       media_id int references media(id) on delete cascade,
       idx int not null,
       data bytea not null,
-      primary key(media_id, idx));`);
+      primary key(media_id, idx));
+    alter table releases add column if not exists kind text not null default 'app';`);
 }
 
-const cols = 'id,version,notes,filename,size,sha256,downloads,created_at';
+const cols = 'id,version,notes,filename,size,sha256,downloads,created_at,kind';
 
 /* ---------- public API ---------- */
 app.get('/api/releases', async (req, res) => {
@@ -121,7 +123,11 @@ async function sendFile(req, res, row) {
   } catch (e) { console.error(e); res.destroy(); }
 }
 app.get('/download/latest', async (req, res) => {
-  const { rows } = await pool.query('select id,filename,size from releases where ready order by created_at desc, id desc limit 1');
+  const { rows } = await pool.query("select id,filename,size from releases where ready and kind='app' order by created_at desc, id desc limit 1");
+  sendFile(req, res, rows[0]);
+});
+app.get('/download/latest-extension', async (req, res) => {
+  const { rows } = await pool.query("select id,filename,size from releases where ready and kind='extension' order by created_at desc, id desc limit 1");
   sendFile(req, res, rows[0]);
 });
 app.get('/download/:id(\\d+)', async (req, res) => {
@@ -139,9 +145,11 @@ app.post('/api/admin/upload', needAdmin, (req, res) => {
   bb.on('field', (k, v) => { fields[k] = String(v).slice(0, 4000); });
   bb.on('file', (name, file, info) => {
     const filename = path.basename(info.filename || 'file').replace(/[^\w.\- ]/g, '_');
-    if (!/\.(exe|msi|zip)$/i.test(filename) || !fields.version) { file.resume(); return; }
+    const kind = fields.kind === 'extension' ? 'extension' : 'app';
+    const okExt = kind === 'extension' ? /\.(zip|crx|7z)$/i : /\.(exe|msi|zip)$/i;
+    if (!okExt.test(filename) || !fields.version) { file.resume(); return; }
     job = (async () => {
-      const ins = await pool.query('insert into releases(version,notes,filename) values($1,$2,$3) returning id', [fields.version.trim(), (fields.notes || '').trim(), filename]);
+      const ins = await pool.query('insert into releases(version,notes,filename,kind) values($1,$2,$3,$4) returning id', [fields.version.trim(), (fields.notes || '').trim(), filename, kind]);
       const id = (createdId = ins.rows[0].id);
       let parts = [], len = 0, idx = 0, total = 0;
       const hash = crypto.createHash('sha256');
@@ -159,7 +167,7 @@ app.post('/api/admin/upload', needAdmin, (req, res) => {
     job.catch(() => {});
   });
   bb.on('close', async () => {
-    if (!job) return res.status(400).json({ error: 'need version + .exe/.msi/.zip file' });
+    if (!job) return res.status(400).json({ error: 'need version + file (.exe/.msi/.zip for app, .zip/.crx/.7z for extension)' });
     try { res.json({ ok: true, id: await job }); }
     catch (e) {
       console.error(e);

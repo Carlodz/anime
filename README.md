@@ -22,3 +22,7 @@ In `/admin` → "صور وفيديو البرنامج": upload png/jpg/webp/gif 
 They are stored in Postgres (`media`, `media_chunks`), streamed with HTTP Range support (so video seeks work),
 and shown on the home page (video player + screenshots strip with lightbox). Delete them from the same panel.
 Tip: compress the video (H.264 mp4, ~720p) to save database space.
+
+## Browser extension
+In `/admin` choose file type "الإضافة" and upload a `.zip` / `.crx` / `.7z`. The home page then shows an extension section
+with a download button (`/download/latest-extension`) and install steps. Prefer `.zip` (browsers/Windows open it without extra tools).
