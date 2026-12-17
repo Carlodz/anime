@@ -6,63 +6,55 @@
 <title>SPEEDING — تحميل</title>
 <meta name="description" content="تحميل SPEEDING لويندوز.">
 <link rel="icon" href="logo.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
-<nav><div class="wrap">
-  <a class="mark" href="/"><img src="logo.png" alt=""><span>S<b>P</b>EED<b>ING</b></span></a>
-  <div class="nav-r"><button class="lang" id="lang" aria-label="Language">EN</button><a class="pill off" id="dl2" href="/download/latest" data-i="dl"></a></div>
-</div></nav>
-
-<div class="stage"><div class="wrap">
-  <div class="hero">
-    <div class="hero-text">
+<div class="hero">
+  <div class="sky" aria-hidden="true"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i></div>
+  <nav><div class="wrap">
+    <a class="mark" href="/"><img src="logo.png" alt=""><span>S<b>P</b>EED<b>ING</b></span></a>
+    <div class="links"><a href="#steps" data-i="stT"></a><a href="#ext" data-i="extT"></a><a href="#all" data-i="verT"></a></div>
+    <div class="nav-r"><button class="lang" id="lang" aria-label="Language">EN</button><a class="pill off" id="dl2" href="/download/latest" data-i="dl"></a></div>
+  </div></nav>
+  <div class="wrap"><div class="copy">
     <h1 data-i="h1"></h1>
     <p class="lead" data-i="lead"></p>
-    <a class="cta off" id="dl" href="/download/latest">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
-      <span data-i="dl"></span>
-    </a>
+    <a class="cta off" id="dl" href="/download/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><span data-i="dl"></span></a>
     <p class="meta" id="meta"></p>
     <details class="sha" id="sha" hidden><summary data-i="chk"></summary><code id="h"></code></details>
-    </div>
-    <img src="hero.gif" alt="" width="480" height="500">
-  </div>
-</div></div>
+  </div></div>
+  <div class="deckwrap"><div class="beam" aria-hidden="true"></div><div class="deck" id="deck"><div class="gauge"><img src="hero.gif" alt="SPEEDING"></div></div></div>
+</div>
 
 <main class="wrap">
-  <section class="ext" id="ext" hidden>
-    <h2 data-i="extT"></h2>
-    <p data-i="extD"></p>
-    <a class="cta" href="/download/latest-extension"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><span data-i="extB"></span></a>
-    <p class="meta" id="extm"></p>
-    <ol><li data-i="e1"></li><li data-i="e2"></li><li data-i="e3"></li></ol>
-  </section>
-
   <section class="gallery" id="gallery" hidden>
-    <div id="vids" hidden>
-      <h2 data-i="vidT"></h2>
-      <div class="vgrid" id="vgrid"></div>
-    </div>
-    <div id="shots" hidden>
-      <h2 data-i="galT"></h2>
-      <div class="strip" id="strip"></div>
-    </div>
+    <div id="vids" hidden><h2 data-i="vidT"></h2><div class="vgrid" id="vgrid"></div></div>
+    <div id="shots" hidden><h2 data-i="galT"></h2><div class="strip" id="strip"></div></div>
   </section>
 
-  <section class="steps">
+  <section class="steps" id="steps">
     <h2 data-i="stT"></h2>
-    <div class="grid3">
+    <div class="row3">
       <div class="step"><span class="n">1</span><h3 data-i="s1t"></h3><p data-i="s1d"></p></div>
       <div class="step"><span class="n">2</span><h3 data-i="s2t"></h3><p data-i="s2d"></p></div>
       <div class="step"><span class="n">3</span><h3 data-i="s3t"></h3><p data-i="s3d"></p></div>
     </div>
   </section>
 
-  <div class="list" id="list" hidden>
+  <section id="ext" hidden>
+    <div class="ext-box">
+      <h2 data-i="extT"></h2>
+      <p class="sub" data-i="extD"></p>
+      <a class="cta" href="/download/latest-extension"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><span data-i="extB"></span></a>
+      <p class="meta" id="extm"></p>
+      <ol><li data-i="e1"></li><li data-i="e2"></li><li data-i="e3"></li></ol>
+    </div>
+  </section>
+
+  <section id="all"><div id="list" hidden>
     <h2 data-i="verT"></h2>
     <div class="rows" id="rows"></div>
-  </div>
+  </div></section>
 </main>
 <footer>SPEEDING by CARLODZ</footer>
 <dialog id="lb" aria-label="Screenshot">
@@ -113,6 +105,8 @@ function buildGallery(){
   g.replaceChildren();st.replaceChildren();
   V.forEach(v=>{const el=document.createElement('video');el.src='/media/'+v.id;el.controls=true;el.preload='metadata';el.playsInline=true;g.append(el)});
   g.classList.toggle('one',V.length===1);
+  const dk=document.getElementById('deck');
+  if(I[0]){const im=document.createElement('img');im.src='/media/'+I[0].id;im.alt='';dk.replaceChildren(im)}
   I.forEach((m,i)=>{
     const b=document.createElement('button');b.className='shot';b.type='button';
     const im=document.createElement('img');im.src='/media/'+m.id;im.alt='';im.loading='lazy';
