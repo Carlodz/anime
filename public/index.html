@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPEEDING — تحميل</title>
+<meta name="description" content="تحميل SPEEDING لويندوز.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="mark" href="/"><img src="logo.png" alt="">S<b>P</b>EED<b>ING</b></a>
+  <div class="nav-r"><button class="lang" id="lang" aria-label="Language">EN</button><a class="pill off" id="dl2" href="/download/latest" data-i="dl"></a></div>
+</div></nav>
+
+<main class="wrap">
+  <div class="hero">
+    <img src="hero.gif" alt="" width="480" height="500">
+    <h1 data-i="h1"></h1>
+    <p class="lead" data-i="lead"></p>
+    <a class="cta off" id="dl" href="/download/latest">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+      <span data-i="dl"></span>
+    </a>
+    <p class="meta" id="meta"></p>
+    <details class="sha" id="sha" hidden><summary data-i="chk"></summary><code id="h"></code></details>
+  </div>
+
+  <div class="list" id="list" hidden>
+    <h2 data-i="verT"></h2>
+    <div class="rows" id="rows"></div>
+  </div>
+</main>
+<footer>SPEEDING by CARLODZ</footer>
+<script>
+const T={
+ar:{h1:"حمّل SPEEDING لويندوز",lead:"حمّل آخر نسخة وثبّتها.",dl:"تحميل",verT:"كل الإصدارات",none:"لا يوجد إصدار بعد",chk:"التحقق من الملف (SHA-256)",dls:"تحميل"},
+en:{h1:"Download SPEEDING for Windows",lead:"Get the latest version and install it.",dl:"Download",verT:"All releases",none:"No release yet",chk:"Verify file (SHA-256)",dls:"downloads"}};
+let lang=localStorage.getItem('lang')||'ar',rel=[];
+const mb=n=>(n/1048576).toFixed(1)+' MB';
+const fmt=d=>new Date(d).toLocaleDateString(lang==='ar'?'ar-DZ':'en-GB',{year:'numeric',month:'short',day:'numeric'});
+function render(){
+  const t=T[lang],L=rel[0];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t[e.dataset.i]);
+  document.getElementById('lang').textContent=lang==='ar'?'EN':'العربية';
+  document.getElementById('dl').classList.toggle('off',!L);
+  document.getElementById('dl2').classList.toggle('off',!L);
+  document.getElementById('meta').textContent=L?'v'+L.version+' · '+mb(L.size)+' · Windows':t.none;
+  document.getElementById('sha').hidden=!(L&&L.sha256);
+  if(L&&L.sha256)document.getElementById('h').textContent=L.sha256;
+  document.getElementById('list').hidden=rel.length<2;
+  const rows=document.getElementById('rows');rows.replaceChildren();
+  rel.forEach(r=>{
+    const d=document.createElement('div');d.className='row';
+    const v=document.createElement('span');v.className='v';v.textContent='v'+r.version;
+    const i=document.createElement('span');i.className='i';i.textContent=[fmt(r.created_at),mb(r.size),r.notes].filter(Boolean).join(' · ');
+    const a=document.createElement('a');a.href='/download/'+r.id;a.textContent=t.dl;
+    d.append(v,i,a);rows.append(d);
+  });
+}
+document.getElementById('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('lang',lang);render()};
+render();
+fetch('/api/releases').then(r=>r.json()).then(d=>{rel=Array.isArray(d)?d:[];render()}).catch(()=>{});
+</script>
+</body>
+</html>

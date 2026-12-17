@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SPEEDING — لوحة الأدمن</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header><a class="mark" href="/" style="text-decoration:none">S<b>P</b>EED<b>ING</b></a><button class="lang" id="out" hidden>تسجيل الخروج</button></header>
+
+  <div class="card" id="login">
+    <h2>دخول الأدمن</h2>
+    <label for="pw">كلمة السر</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <button class="btn" id="go">دخول</button>
+    <p class="msg" id="lmsg"></p>
+  </div>
+
+  <div id="panel" hidden>
+    <div class="card">
+      <h2>رفع إصدار جديد</h2>
+      <label for="ver">رقم الإصدار (مثلاً 2.2.6)</label>
+      <input id="ver" dir="ltr">
+      <label for="notes">ملاحظات الإصدار</label>
+      <textarea id="notes" rows="3"></textarea>
+      <label for="file">الملف (.exe / .msi / .zip)</label>
+      <input id="file" type="file" accept=".exe,.msi,.zip">
+      <progress id="bar" value="0" max="100" hidden></progress>
+      <button class="btn" id="up">رفع</button>
+      <p class="msg" id="umsg"></p>
+    </div>
+    <h2>الإصدارات</h2>
+    <div class="scroll"><table class="table"><tbody id="rows"></tbody></table></div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id), mb=n=>(n/1048576).toFixed(1)+' MB';
+async function load(){
+  const r=await fetch('/api/admin/me');
+  const ok=r.ok;$('login').hidden=ok;$('panel').hidden=!ok;$('out').hidden=!ok;
+  if(ok) list();
+}
+async function list(){
+  const d=await (await fetch('/api/releases')).json();const b=$('rows');b.replaceChildren();
+  d.forEach(r=>{
+    const tr=document.createElement('tr');
+    const c=t=>{const td=document.createElement('td');td.textContent=t;tr.append(td);return td};
+    c('v'+r.version);c(r.filename);c(mb(r.size));c(r.downloads+' ↓');
+    const td=document.createElement('td'),x=document.createElement('button');
+    x.className='btn del';x.textContent='حذف';
+    x.onclick=async()=>{if(confirm('حذف v'+r.version+' ؟')){await fetch('/api/admin/releases/'+r.id,{method:'DELETE'});list()}};
+    td.append(x);tr.append(td);b.append(tr);
+  });
+}
+$('go').onclick=async()=>{
+  const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('pw').value})});
+  if(r.ok){$('pw').value='';load()}else $('lmsg').textContent=r.status===429?'محاولات كثيرة، جرّب بعد قليل':'كلمة السر غلط';
+};
+$('pw').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+$('out').onclick=async()=>{await fetch('/api/logout',{method:'POST'});load()};
+$('up').onclick=()=>{
+  const f=$('file').files[0],v=$('ver').value.trim();
+  if(!f||!v){$('umsg').textContent='حط رقم الإصدار واختر الملف';return}
+  const fd=new FormData();fd.append('version',v);fd.append('notes',$('notes').value);fd.append('file',f);
+  const x=new XMLHttpRequest();x.open('POST','/api/admin/upload');
+  $('bar').hidden=false;$('up').disabled=true;$('umsg').textContent='';
+  x.upload.onprogress=e=>{if(e.lengthComputable)$('bar').value=e.loaded/e.total*100};
+  x.onload=()=>{
+    $('up').disabled=false;$('bar').hidden=true;
+    if(x.status===200){$('umsg').textContent='تم الرفع ✓';$('ver').value=$('notes').value=$('file').value='';list()}
+    else{let m='';try{m=JSON.parse(x.responseText).error}catch{}$('umsg').textContent='فشل الرفع: '+m}
+  };
+  x.onerror=()=>{$('up').disabled=false;$('umsg').textContent='خطأ في الاتصال'};
+  x.send(fd);
+};
+load();
+</script>
+</body>
+</html>
