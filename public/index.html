@@ -10,21 +10,27 @@
 </head>
 <body>
 <div class="ann" id="ann" hidden><span id="annT"></span> <a id="annL" href="#" target="_blank" rel="noopener" hidden>›</a></div>
-<div class="hero">
+<div class="hero" id="hero">
+  <video class="hero-video" id="hv" muted loop playsinline preload="none"></video>
   <nav><div class="wrap">
-    <a class="mark" href="/"><img src="logo.png" alt=""><span>S<b>P</b>EED<b>ING</b></span></a>
-    <div class="links"><a href="#steps" data-i="stT"></a><a href="#req" id="nReq" data-i="reqT"></a><a href="#ext" id="nExt" data-i="extT"></a><a href="#faq" id="nFaq" data-i="faqT"></a><a href="#all" id="nAll" data-i="verT"></a></div>
+    <a class="mark" href="/"><img src="logo-white.png" alt=""><span>S<b>P</b>EED<b>ING</b></span></a>
+    <div class="links"><button type="button" class="extbtn" id="extBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg></button><a href="#steps" data-i="stT"></a><a href="#req" id="nReq" data-i="reqT"></a><a href="#faq" id="nFaq" data-i="faqT"></a><a href="#all" id="nAll" data-i="verT"></a></div>
     <div class="nav-r"><button class="lang" id="lang" aria-label="Language">EN</button><a class="pill off" id="dl2" href="/download/latest" data-i="dl"></a></div>
   </div></nav>
   <div class="wrap hero-grid">
     <div class="copy">
-      <span class="tag"><i></i>Windows</span>
-      <h1 data-i="h1"></h1>
-      <p class="lead" data-i="lead"></p>
+      <div class="intro">
+        <h1 data-i="introT"></h1>
+        <p class="introD" data-i="introD"></p>
+      </div>
       <div class="actions">
-        <a class="cta off" id="dl" href="/download/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><span data-i="dl"></span></a>
         <p class="meta" id="meta"></p>
         <p class="count" id="cnt" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><b id="cn"></b> <span id="cl"></span></p>
+      </div>
+      <div class="hcar" id="hshots" hidden>
+        <button type="button" class="hnav" id="hprev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="htrack" id="htrack"></div>
+        <button type="button" class="hnav" id="hnext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
       <details class="sha" id="sha" hidden><summary data-i="chk"></summary><code id="h"></code></details>
     </div>
@@ -37,6 +43,10 @@
         <g class="needle"><path d="M200 186L334 200L200 214Q184 200 200 186Z"/><circle cx="200" cy="200" r="30"/><circle cx="200" cy="200" r="11" class="hub"/></g>
       </svg>
     </div></div>
+  </div>
+  <div class="hero-dl">
+    <a class="cta mini off" id="dl4" href="/download/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><span data-i="dl"></span></a>
+    <button type="button" class="cta mini white" id="bgv" aria-pressed="false" hidden><svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4.5h4.5v15H6zM13.5 4.5H18v15h-4.5z"/></svg><span data-i="vidB"></span></button>
   </div>
 </div>
 
@@ -60,16 +70,6 @@
     <ul class="req" id="reqL"></ul>
   </section>
 
-  <section id="ext" hidden>
-    <div class="ext-box">
-      <h2 data-i="extT"></h2>
-      <p class="sub" data-i="extD"></p>
-      <a class="cta" href="/download/latest-extension"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><span data-i="extB"></span></a>
-      <p class="meta" id="extm"></p>
-      <ol><li data-i="e1"></li><li data-i="e2"></li><li data-i="e3"></li></ol>
-    </div>
-  </section>
-
   <section id="faq" hidden>
     <h2 data-i="faqT"></h2>
     <div class="faq" id="faqL"></div>
@@ -84,6 +84,16 @@
   <div class="flinks" id="flinks"></div>
   <div id="ftxt">SPEEDING by CARLODZ</div>
 </div></footer>
+<dialog id="extD" aria-labelledby="extH">
+  <div class="ext-box">
+    <button type="button" class="ext-x" id="extx" aria-label="Close">✕</button>
+    <h2 id="extH" data-i="extT"></h2>
+    <p class="sub" data-i="extD"></p>
+    <a class="cta off" id="extdl" href="/download/latest-extension"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><span data-i="extB"></span></a>
+    <p class="meta" id="extm"></p>
+    <ol><li data-i="e1"></li><li data-i="e2"></li><li data-i="e3"></li></ol>
+  </div>
+</dialog>
 <dialog id="lb" aria-label="Screenshot">
   <button class="lb-x" id="lbx" aria-label="Close">✕</button>
   <button class="lb-n lb-p" id="lbp" aria-label="Previous">‹</button>
@@ -93,8 +103,8 @@
 </dialog>
 <script>
 const T={
-ar:{stT:"التثبيت في 3 خطوات",s1t:"حمّل الملف",s1d:"اضغط زر التحميل واحفظ الملف على جهازك.",s2t:"شغّل المثبّت",s2d:"افتح الملف المحمّل ووافق على تشغيله في ويندوز.",s3t:"افتح SPEEDING",s3d:"بعد التثبيت شغّل البرنامج من قائمة ابدأ.",h1:"حمّل SPEEDING لويندوز",lead:"حمّل آخر نسخة وثبّتها.",dl:"تحميل",verT:"كل الإصدارات",none:"لا يوجد إصدار بعد",off:"التحميل متوقف مؤقتاً",chk:"التحقق من الملف (SHA-256)",dls:"تحميل",vidT:"شاهد البرنامج",galT:"لقطات من البرنامج",extT:"إضافة المتصفح",extD:"ثبّت إضافة SPEEDING على متصفحك.",extB:"تحميل الإضافة",e1:"حمّل الملف وفك ضغطه إذا كان مضغوطاً.",e2:"افتح صفحة الإضافات في متصفحك (chrome://extensions) وفعّل وضع المطوّر.",e3:"اضغط «تحميل إضافة غير مضغوطة» واختر مجلد الإضافة.",reqT:"متطلبات التشغيل",faqT:"أسئلة شائعة"},
-en:{stT:"Install in 3 steps",s1t:"Download the file",s1d:"Press the download button and save the file to your PC.",s2t:"Run the installer",s2d:"Open the downloaded file and allow it to run in Windows.",s3t:"Open SPEEDING",s3d:"After installing, launch it from the Start menu.",h1:"Download SPEEDING for Windows",lead:"Get the latest version and install it.",dl:"Download",verT:"All releases",none:"No release yet",off:"Downloads are temporarily off",chk:"Verify file (SHA-256)",dls:"downloads",vidT:"Watch the app",galT:"Screenshots",extT:"Browser extension",extD:"Install the SPEEDING extension in your browser.",extB:"Download extension",e1:"Download the file and unzip it if it is compressed.",e2:"Open your browser\u2019s extensions page (chrome://extensions) and turn on Developer mode.",e3:"Click “Load unpacked” and choose the extension folder.",reqT:"System requirements",faqT:"FAQ"}};
+ar:{stT:"التثبيت في 3 خطوات",s1t:"حمّل الملف",s1d:"اضغط زر التحميل واحفظ الملف على جهازك.",s2t:"شغّل المثبّت",s2d:"افتح الملف المحمّل ووافق على تشغيله في ويندوز.",s3t:"افتح SPEEDING",s3d:"بعد التثبيت شغّل البرنامج من قائمة ابدأ.",h1:"حمّل SPEEDING لويندوز",lead:"حمّل آخر نسخة وثبّتها.",dl:"تحميل",verT:"كل الإصدارات",none:"لا يوجد إصدار بعد",off:"التحميل متوقف مؤقتاً",chk:"التحقق من الملف (SHA-256)",dls:"تحميل",vidT:"شاهد البرنامج",vidB:"فيديو",introT:"ما هو SPEEDING؟",introD:"SPEEDING برنامج لويندوز يحسّن اتصالك أثناء اللعب: يخفّض البينغ ويثبّت الاتصال لتجربة أسرع وأسلس، ويتضمّن صفحة لاختبار يد التحكّم (DualShock).",galT:"لقطات من البرنامج",extT:"إضافة المتصفح",extD:"ثبّت إضافة SPEEDING على متصفحك.",extB:"تحميل الإضافة",e1:"حمّل الملف وفك ضغطه إذا كان مضغوطاً.",e2:"افتح صفحة الإضافات في متصفحك (chrome://extensions) وفعّل وضع المطوّر.",e3:"اضغط «تحميل إضافة غير مضغوطة» واختر مجلد الإضافة.",reqT:"متطلبات التشغيل",faqT:"أسئلة شائعة"},
+en:{stT:"Install in 3 steps",s1t:"Download the file",s1d:"Press the download button and save the file to your PC.",s2t:"Run the installer",s2d:"Open the downloaded file and allow it to run in Windows.",s3t:"Open SPEEDING",s3d:"After installing, launch it from the Start menu.",h1:"Download SPEEDING for Windows",lead:"Get the latest version and install it.",dl:"Download",verT:"All releases",none:"No release yet",off:"Downloads are temporarily off",chk:"Verify file (SHA-256)",dls:"downloads",vidT:"Watch the app",vidB:"Video",introT:"What is SPEEDING?",introD:"SPEEDING is a Windows app that improves your connection while gaming: lower ping and a steadier link for faster, smoother play, plus a built-in controller test page (DualShock).",galT:"Screenshots",extT:"Browser extension",extD:"Install the SPEEDING extension in your browser.",extB:"Download extension",e1:"Download the file and unzip it if it is compressed.",e2:"Open your browser\u2019s extensions page (chrome://extensions) and turn on Developer mode.",e3:"Click “Load unpacked” and choose the extension folder.",reqT:"System requirements",faqT:"FAQ"}};
 const $=id=>document.getElementById(id);
 let ext=[],media=[],lang=localStorage.getItem('lang')||'ar',rel=[],S=null;
 const mb=n=>(n/1048576).toFixed(1)+' MB';
@@ -106,12 +116,12 @@ function render(){
   document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t[e.dataset.i]);
   if(S){
     const h=pick(S.hero,'h1'),l=pick(S.hero,'lead');
-    if(h)document.querySelector('h1').textContent=h;
-    if(l)document.querySelector('.lead').textContent=l;
+    if(h)document.querySelector('.intro h1').textContent=h;
+    if(l)document.querySelector('.introD').textContent=l
   }
   $('lang').textContent=lang==='ar'?'EN':'العربية';
   const can=!!L&&!off;
-  $('dl').classList.toggle('off',!can);$('dl2').classList.toggle('off',!can);
+  $('dl2').classList.toggle('off',!can);['dl4'].forEach(i=>$(i).classList.toggle('off',!can));
   $('meta').classList.toggle('win',!!L&&!off);
   $('meta').textContent=off?(pick(site,'off_msg')||t.off):L?'v'+L.version+' · '+mb(L.size)+' · Windows':t.none;
   const tot=rel.reduce((a,r)=>a+(+r.downloads||0),0);
@@ -119,8 +129,8 @@ function render(){
   $('cn').textContent=tot.toLocaleString(lang==='ar'?'ar-DZ':'en-US');$('cl').textContent=t.dls;
   $('sha').hidden=!(L&&L.sha256)||site.show_sha===false;
   if(L&&L.sha256)$('h').textContent=L.sha256;
-  $('ext').hidden=!ext.length;$('nExt').hidden=!ext.length;
-  if(ext[0])$('extm').textContent='v'+ext[0].version+' · '+mb(ext[0].size);
+  $('extdl').classList.toggle('off',!ext.length);$('extBtn').title=t.extT;$('extBtn').setAttribute('aria-label',t.extT);
+  $('extm').textContent=ext[0]?'v'+ext[0].version+' · '+mb(ext[0].size):t.none;
   const showAll=rel.length>1&&site.show_all!==false;
   $('list').hidden=!showAll;$('nAll').hidden=!showAll;
   const rows=$('rows');rows.replaceChildren();
@@ -167,6 +177,13 @@ function buildGallery(){
   g.replaceChildren();st.replaceChildren();
   V.forEach(v=>{const el=document.createElement('video');el.src='/media/'+v.id;el.controls=true;el.preload='metadata';el.playsInline=true;g.append(el)});
   g.classList.toggle('one',V.length===1);
+  $('bgv').hidden=!V.length;
+  const hs=$('hshots'),tr=$('htrack');tr.replaceChildren();hs.hidden=!I.length;
+  I.forEach((m,i)=>{const b=document.createElement('button');b.type='button';b.className='hshot';
+    const im=document.createElement('img');im.src='/media/'+m.id;im.alt=m.caption||'';im.loading='lazy';b.append(im);
+    b.onclick=()=>{show(i);lb.showModal()};tr.append(b)});
+  setTimeout(navState,60);
+  g.classList.toggle('one',V.length===1);
   I.forEach((m,i)=>{
     const f=document.createElement('figure'),b=document.createElement('button');b.className='shot';b.type='button';
     const im=document.createElement('img');im.src='/media/'+m.id;im.alt=m.caption||'';im.loading='lazy';
@@ -175,6 +192,22 @@ function buildGallery(){
     st.append(f);
   });
 }
+$('bgv').onclick=()=>{
+  const v=vids()[0],hv=$('hv'),hero=$('hero');if(!v)return;
+  if(hero.classList.contains('playing')){hv.pause();hero.classList.remove('playing');$('bgv').setAttribute('aria-pressed','false');return}
+  if(!hv.getAttribute('src'))hv.src='/media/'+v.id;
+  hv.play().then(()=>{hero.classList.add('playing');$('bgv').setAttribute('aria-pressed','true')}).catch(()=>{});
+};
+function navState(){const t=$('htrack'),max=t.scrollWidth-t.clientWidth,x=t.scrollLeft+max;
+  $('hprev').disabled=!(x>1);$('hnext').disabled=!(x<max-1)}
+const step=()=>{const c=$('htrack').firstElementChild;return c?c.getBoundingClientRect().width+16:200};
+$('hprev').onclick=()=>$('htrack').scrollBy({left:-step(),behavior:'smooth'});
+$('hnext').onclick=()=>$('htrack').scrollBy({left:step(),behavior:'smooth'});
+$('htrack').addEventListener('scroll',navState,{passive:true});
+addEventListener('resize',navState);
+$('extBtn').onclick=()=>$('extD').showModal();
+$('extx').onclick=()=>$('extD').close();
+$('extD').addEventListener('click',e=>{if(e.target===$('extD'))$('extD').close()});
 $('lbx').onclick=()=>lb.close();
 $('lbp').onclick=()=>show(cur+(document.documentElement.dir==='rtl'?1:-1));
 $('lbn').onclick=()=>show(cur+(document.documentElement.dir==='rtl'?-1:1));
