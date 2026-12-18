@@ -300,3 +300,61 @@ footer #ftxt{display:block;text-align:center;letter-spacing:.02em}
   -webkit-mask-image:linear-gradient(to var(--fade),transparent 0,#000 40%);-webkit-mask-composite:source-over;
   mask-image:linear-gradient(to var(--fade),transparent 0,#000 40%);mask-composite:add}
 @media(max-width:899px){.hero::before{background-size:cover;background-position:center top;opacity:.3}}
+
+.mark img.wm{width:auto;height:24px;max-width:none}
+
+/* bigger logo with a revving needle */
+.mark{gap:12px}
+.mark .lg{position:relative;display:block;width:34px;height:34px;flex:none}
+.mark .lg img{position:absolute;inset:0;width:100%;height:100%;border-radius:0;background:none;padding:0}
+.mark .needle{transform-origin:49.9% 50.3%;animation:rev 3.6s cubic-bezier(.3,.7,.3,1) infinite}
+.mark img.wm{height:27px}
+@keyframes rev{
+  0%,100%{transform:rotate(0)}
+  12%{transform:rotate(-78deg)}
+  22%{transform:rotate(-52deg)}
+  32%{transform:rotate(-88deg)}
+  46%{transform:rotate(-30deg)}
+  60%{transform:rotate(0)}
+}
+@media(prefers-reduced-motion:reduce){.mark .needle{animation:none}}
+
+/* animated wordmark: light sweep + speed lean, in sync with the needle */
+.mark .wmw{position:relative;display:inline-block;line-height:0;transform-origin:0 100%;animation:lean 3.6s cubic-bezier(.3,.7,.3,1) infinite}
+.mark .wmw::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(100deg,transparent 38%,rgba(255,255,255,.95) 50%,transparent 62%) 100% 0/260% 100% no-repeat;
+  -webkit-mask:url(speeding-wordmark.png) center/100% 100% no-repeat;mask:url(speeding-wordmark.png) center/100% 100% no-repeat;
+  animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,10%{background-position:100% 0}48%,100%{background-position:0 0}}
+@keyframes lean{0%,100%{transform:none}14%{transform:translateX(4px) skewX(-9deg)}32%{transform:translateX(2px) skewX(-5deg)}55%{transform:none}}
+@media(prefers-reduced-motion:reduce){.mark .wmw,.mark .wmw::after{animation:none}}
+
+/* how-to button + dialog */
+.hero-dl .cta.mini.how{width:auto;height:54px;padding:0 22px;border-radius:999px;gap:10px;font-size:15px;font-family:inherit;cursor:pointer;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);white-space:nowrap}
+.hero-dl .cta.mini.how:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+.hero-dl .cta.mini.how svg{width:22px;height:22px}
+.hero-dl .cta.mini.how span{position:static;width:auto;height:auto;clip:auto;overflow:visible}
+dialog#howD{border:0;padding:0;background:transparent;width:min(92vw,560px);max-width:none;overflow:visible;color:#fff;margin:auto}
+dialog#howD::backdrop{background:rgba(21,16,58,.72);backdrop-filter:blur(4px)}
+dialog#howD[open]{animation:extpop .22s ease}
+dialog#howD .ext-box{position:relative;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+dialog#howD h2{color:#fff;margin-top:0}
+.how-steps li{align-items:flex-start;line-height:1.6}
+.how-steps li::before{margin-top:2px}
+.how-steps b{font-weight:800}
+.how-steps li span span{color:#ece9ff}
+dialog#howD .cta.off{display:none}
+@media(prefers-reduced-motion:reduce){dialog#howD[open]{animation:none}}
+@media(max-width:899px){.hero-dl{flex-wrap:wrap}}
+@media(max-width:520px){
+  nav .wrap{gap:8px}
+  .mark{gap:8px}
+  .mark .lg{width:28px;height:28px}
+  .mark img.wm{height:20px}
+  .extbtn{margin-inline-end:0}
+  .lang{padding:6px 12px;gap:6px}
+  .lang svg{width:16px;height:16px}
+}
+
+#howBtn svg{width:19px;height:19px}
+#extBtn+#howBtn{margin-inline-start:0}
