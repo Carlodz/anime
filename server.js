@@ -121,13 +121,14 @@ const D = {
   hero: { h1_ar: '', h1_en: '', lead_ar: '', lead_en: '' },
   links: { discord: '', telegram: '', youtube: '', facebook: '', instagram: '', email: '' },
   req: { ar: '', en: '' },
+  update: { title_ar: '', title_en: '', body_ar: '', body_en: '' },
   site: { footer: '', downloads_off: false, off_msg_ar: '', off_msg_en: '', show_count: true, show_sha: true, show_all: true },
 };
 const str = (v, n = 500) => String(v ?? '').slice(0, n);
 const bool = (v) => v === true || v === 'true';
 const url = (v) => (/^https?:\/\//i.test(String(v || '').trim()) ? str(v, 300).trim() : '');
 function cleanSettings(x = {}) {
-  const a = x.announce || {}, h = x.hero || {}, l = x.links || {}, r = x.req || {}, t = x.site || {};
+  const a = x.announce || {}, h = x.hero || {}, l = x.links || {}, r = x.req || {}, t = x.site || {}, u = x.update || {};
   return {
     announce: { on: bool(a.on), ar: str(a.ar, 300), en: str(a.en, 300), link: url(a.link) },
     hero: { h1_ar: str(h.h1_ar, 120), h1_en: str(h.h1_en, 120), lead_ar: str(h.lead_ar, 300), lead_en: str(h.lead_en, 300) },
@@ -137,6 +138,7 @@ function cleanSettings(x = {}) {
       email: /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(String(l.email || '').trim()) ? str(l.email, 120).trim() : '',
     },
     req: { ar: str(r.ar, 1500), en: str(r.en, 1500) },
+    update: { title_ar: str(u.title_ar, 120), title_en: str(u.title_en, 120), body_ar: str(u.body_ar, 4000), body_en: str(u.body_en, 4000) },
     faq: (Array.isArray(x.faq) ? x.faq : []).slice(0, 20)
       .map((f) => ({ qa: str(f?.qa, 200), aa: str(f?.aa, 1500), qe: str(f?.qe, 200), ae: str(f?.ae, 1500) }))
       .filter((f) => f.qa || f.qe || f.aa || f.ae),
@@ -154,7 +156,7 @@ async function getSettings() {
     const { rows } = await pool.query("select value from settings where key='main'");
     const v = rows[0]?.value || {};
     const m = (k) => ({ ...D[k], ...(v[k] || {}) });
-    return { announce: m('announce'), hero: m('hero'), links: m('links'), req: m('req'), faq: Array.isArray(v.faq) ? v.faq : [], site: m('site') };
+    return { announce: m('announce'), hero: m('hero'), links: m('links'), req: m('req'), update: m('update'), faq: Array.isArray(v.faq) ? v.faq : [], site: m('site') };
   } catch (e) { console.error(e); return { ...D, faq: [] }; }
 }
 app.get('/api/settings', async (req, res) => { res.setHeader('Cache-Control', 'no-cache'); res.json(await getSettings()); });
@@ -395,7 +397,15 @@ app.post('/api/admin/media-order', needAdmin, J, async (req, res) => {
 
 /* ---------- static ---------- */
 app.get('/admin', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin.html')));
-app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
+app.use(express.static(path.join(__dirname, 'public'), {
+  etag: true,
+  setHeaders(res, file) {
+    // html/css/js/images: always revalidate (cheap 304 via ETag) so the page never mixes
+    // a new index.html with an old cached home.css / logo (broken logo + white dialog frame)
+    if (/\.(html|css|js|png|webp|ico)$/i.test(file)) res.setHeader('Cache-Control', 'no-cache');
+    else res.setHeader('Cache-Control', 'public, max-age=86400'); // fonts
+  }
+}));
 
 init().then(() => app.listen(PORT, () => console.log('SPEEDING site on :' + PORT)))
   .catch((e) => { console.error('DB init failed', e); process.exit(1); });

@@ -126,6 +126,16 @@
       </div>
 
       <div class="card">
+        <h2>معلومات التحديث</h2><p class="hint">تظهر للزوار عند الضغط على زر «معلومات التحديث» في أعلى الموقع. اكتب ما الجديد في النسخة (سطر لكل نقطة). الزر يختفي إذا تركت النص فارغاً.</p>
+        <div class="grid2">
+          <div><label>العنوان (عربي، اختياري)</label><input data-k="update.title_ar" placeholder="ما الجديد في v2.2.8"></div>
+          <div><label>Title (English, optional)</label><input class="ltr" data-k="update.title_en" placeholder="What's new in v2.2.8"></div>
+          <div><label>نص التحديث بالعربية</label><textarea rows="7" data-k="update.body_ar" placeholder="- إصلاح مشكلة التحميل&#10;- تسريع فك الضغط"></textarea></div>
+          <div><label>Update text (English)</label><textarea rows="7" class="ltr" data-k="update.body_en" placeholder="- Fixed download issue&#10;- Faster extraction"></textarea></div>
+        </div>
+      </div>
+
+      <div class="card">
         <h2>الأسئلة الشائعة</h2><p class="hint">يظهر السؤال إذا كتبت السؤال والجواب باللغة نفسها.</p>
         <div id="faqRows"></div>
         <div class="row-btns"><button class="btn ghost sm" id="faqAdd">+ سؤال جديد</button></div>
