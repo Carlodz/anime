@@ -167,8 +167,6 @@ function buildGallery(){
   g.replaceChildren();st.replaceChildren();
   V.forEach(v=>{const el=document.createElement('video');el.src='/media/'+v.id;el.controls=true;el.preload='metadata';el.playsInline=true;g.append(el)});
   g.classList.toggle('one',V.length===1);
-  const dk=$('deck');
-  if(I[0]&&!dk.classList.contains('shot-on')){const im=document.createElement('img');im.src='/media/'+I[0].id;im.alt='';dk.replaceChildren(im);dk.classList.add('shot-on')}
   I.forEach((m,i)=>{
     const f=document.createElement('figure'),b=document.createElement('button');b.className='shot';b.type='button';
     const im=document.createElement('img');im.src='/media/'+m.id;im.alt=m.caption||'';im.loading='lazy';
