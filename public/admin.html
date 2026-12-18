@@ -4,83 +4,245 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>SPEEDING — لوحة الأدمن</title>
+<title>SPEEDING — لوحة التحكم</title>
 <link rel="icon" href="logo.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
 </head>
 <body>
-<div class="wrap">
-  <header><a class="mark" href="/" style="text-decoration:none"><span>S<b>P</b>EED<b>ING</b></span></a><button class="lang" id="out" hidden>تسجيل الخروج</button></header>
-
-  <div class="card" id="login">
-    <h2>دخول الأدمن</h2>
+<div id="login" hidden>
+  <div class="lbox">
+    <a class="mark" href="/"><img src="logo.png" alt=""><span>S<b>P</b>EED<b>ING</b></span></a>
+    <h1>دخول الأدمن</h1>
     <label for="pw">كلمة السر</label>
     <input id="pw" type="password" autocomplete="current-password">
-    <button class="btn" id="go">دخول</button>
+    <div class="row-btns"><button class="btn" id="go">دخول</button></div>
     <p class="msg" id="lmsg"></p>
   </div>
-
-  <div id="panel" hidden>
-    <div class="card">
-      <h2>رفع إصدار جديد</h2>
-      <label for="ver">رقم الإصدار (مثلاً 2.2.6)</label>
-      <input id="ver" dir="ltr">
-      <label for="notes">ملاحظات الإصدار</label>
-      <textarea id="notes" rows="3"></textarea>
-      <label for="kind">نوع الملف</label>
-      <select id="kind"><option value="app">البرنامج (.exe / .msi / .zip)</option><option value="extension">الإضافة (.zip / .crx / .7z)</option></select>
-      <label for="file">الملف</label>
-      <input id="file" type="file" accept=".exe,.msi,.zip,.crx,.7z">
-      <progress id="bar" value="0" max="100" hidden></progress>
-      <button class="btn" id="up">رفع</button>
-      <p class="msg" id="umsg"></p>
-    </div>
-    <div>
-      <h2>الإصدارات</h2>
-      <div class="scroll"><table class="table"><tbody id="rows"></tbody></table></div>
-    </div>
-  </div>
-
-  <div id="mediaPanel" hidden>
-    <div class="card">
-      <h2>صور وفيديو البرنامج</h2>
-      <label for="mfiles">صور (png / jpg / webp / gif — حتى 15MB) أو فيديو (mp4 / webm — حتى 200MB)</label>
-      <input id="mfiles" type="file" multiple accept=".png,.jpg,.jpeg,.webp,.gif,.mp4,.webm,image/*,video/mp4,video/webm">
-      <progress id="mbar" value="0" max="100" hidden></progress>
-      <button class="btn" id="mup">رفع</button>
-      <p class="msg" id="mmsg"></p>
-    </div>
-    <div>
-      <h2>الوسائط المرفوعة</h2>
-      <div class="mgrid" id="mgrid"></div>
-    </div>
-  </div>
 </div>
+
+<div id="app" hidden>
+  <aside>
+    <div class="top">
+      <a class="mark" href="/"><img src="logo.png" alt=""><span>S<b>P</b>EED<b>ING</b></span></a>
+      <button class="btn ghost sm out" id="out2">خروج</button>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>نظرة عامة</button>
+      <button role="tab" data-tab="releases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>الإصدارات</button>
+      <button role="tab" data-tab="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>الصور والفيديو</button>
+      <button role="tab" data-tab="site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 010-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 014 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 010 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>إعدادات الموقع</button>
+    </nav>
+    <div class="side-foot">
+      <a class="btn ghost sm" href="/" target="_blank" rel="noopener">فتح الموقع</a>
+      <button class="btn ghost sm" id="out">تسجيل الخروج</button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- overview -->
+    <section data-pane="overview" hidden>
+      <h1>نظرة عامة</h1><p class="lede">إحصائيات التحميل واستهلاك المساحة.</p>
+      <div class="stats">
+        <div class="stat hot"><b id="sTot">–</b><span>كل التحميلات</span></div>
+        <div class="stat"><b id="sWeek">–</b><span>آخر 7 أيام</span></div>
+        <div class="stat"><b id="sRel">–</b><span>ملفات الإصدارات</span></div>
+        <div class="stat"><b id="sDb">–</b><span>حجم قاعدة البيانات</span></div>
+      </div>
+      <div class="card">
+        <h2>التحميلات في آخر 30 يوم</h2>
+        <div class="chart" id="chart"></div>
+        <div class="axis"><span id="axA"></span><span id="axB"></span></div>
+      </div>
+      <div class="card">
+        <h2>التحميلات حسب الإصدار</h2>
+        <div class="scroll"><table class="table"><thead><tr><th>الإصدار</th><th>النوع</th><th>التحميلات</th><th>الحجم</th><th>الحالة</th></tr></thead><tbody id="ovRows"></tbody></table></div>
+        <div class="row-btns"><button class="btn del sm" id="reset">تصفير العدادات</button></div>
+      </div>
+      <div class="card"><h2>المساحة</h2><p class="hint" id="space"></p></div>
+    </section>
+
+    <!-- releases -->
+    <section data-pane="releases" hidden>
+      <h1>الإصدارات</h1><p class="lede">ارفع إصدار جديد، عدّل الملاحظات، أو أخفِ إصدار بدون حذفه.</p>
+      <div class="card">
+        <h2>رفع إصدار جديد</h2>
+        <div class="grid2">
+          <div><label for="ver">رقم الإصدار (مثلاً 2.2.6)</label><input id="ver" class="ltr"></div>
+          <div><label for="kind">نوع الملف</label><select id="kind"><option value="app">البرنامج (.exe / .msi / .zip)</option><option value="extension">الإضافة (.zip / .crx / .7z)</option></select></div>
+        </div>
+        <label for="notes">ملاحظات الإصدار</label>
+        <textarea id="notes" rows="3"></textarea>
+        <label for="file">الملف</label>
+        <input id="file" type="file" accept=".exe,.msi,.zip,.crx,.7z">
+        <progress id="bar" value="0" max="100" hidden></progress>
+        <div class="row-btns"><button class="btn" id="up">رفع</button></div>
+        <p class="msg" id="umsg"></p>
+      </div>
+      <div id="relList"></div>
+    </section>
+
+    <!-- media -->
+    <section data-pane="media" hidden>
+      <h1>الصور والفيديو</h1><p class="lede">أول صورة في الترتيب تظهر في أعلى الصفحة الرئيسية. غيّر الترتيب بالأسهم وأضف وصف لكل صورة.</p>
+      <div class="card">
+        <label class="drop" id="drop" for="mfiles">اسحب الملفات هنا أو اضغط للاختيار<br><small>صور png / jpg / webp / gif حتى 15MB — فيديو mp4 / webm حتى 200MB</small></label>
+        <input id="mfiles" type="file" multiple hidden accept=".png,.jpg,.jpeg,.webp,.gif,.mp4,.webm,image/*,video/mp4,video/webm">
+        <progress id="mbar" value="0" max="100" hidden></progress>
+        <p class="msg" id="mmsg"></p>
+      </div>
+      <div class="mgrid" id="mgrid"></div>
+    </section>
+
+    <!-- site settings -->
+    <section data-pane="site" hidden>
+      <h1>إعدادات الموقع</h1><p class="lede">كل ما تغيّره هنا يظهر في الموقع مباشرة بعد الحفظ.</p>
+
+      <div class="card">
+        <h2>شريط إعلان</h2><p class="hint">شريط ملوّن في أعلى الموقع (مثلاً: تحديث جديد).</p>
+        <label class="switch"><input type="checkbox" data-k="announce.on">إظهار الشريط</label>
+        <div class="grid2">
+          <div><label>النص بالعربية</label><input data-k="announce.ar"></div>
+          <div><label>Text (English)</label><input class="ltr" data-k="announce.en"></div>
+        </div>
+        <label>رابط (اختياري)</label><input class="ltr" data-k="announce.link" placeholder="https://">
+      </div>
+
+      <div class="card">
+        <h2>نصوص الواجهة</h2><p class="hint">اتركها فارغة لاستعمال النص الافتراضي.</p>
+        <div class="grid2">
+          <div><label>العنوان الرئيسي (عربي)</label><input data-k="hero.h1_ar"></div>
+          <div><label>Headline (English)</label><input class="ltr" data-k="hero.h1_en"></div>
+          <div><label>الوصف تحت العنوان (عربي)</label><input data-k="hero.lead_ar"></div>
+          <div><label>Subtitle (English)</label><input class="ltr" data-k="hero.lead_en"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>متطلبات التشغيل</h2><p class="hint">سطر واحد لكل متطلب. القسم يختفي إذا تركته فارغاً.</p>
+        <div class="grid2">
+          <div><label>بالعربية</label><textarea rows="5" data-k="req.ar" placeholder="ويندوز 10 أو 11&#10;4 جيغا رام"></textarea></div>
+          <div><label>English</label><textarea rows="5" class="ltr" data-k="req.en" placeholder="Windows 10 or 11&#10;4 GB RAM"></textarea></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>الأسئلة الشائعة</h2><p class="hint">يظهر السؤال إذا كتبت السؤال والجواب باللغة نفسها.</p>
+        <div id="faqRows"></div>
+        <div class="row-btns"><button class="btn ghost sm" id="faqAdd">+ سؤال جديد</button></div>
+      </div>
+
+      <div class="card">
+        <h2>روابط التواصل</h2><p class="hint">تظهر في أسفل الموقع. الروابط تبدأ بـ https://</p>
+        <div class="grid2">
+          <div><label>Discord</label><input class="ltr" data-k="links.discord"></div>
+          <div><label>Telegram</label><input class="ltr" data-k="links.telegram"></div>
+          <div><label>YouTube</label><input class="ltr" data-k="links.youtube"></div>
+          <div><label>Facebook</label><input class="ltr" data-k="links.facebook"></div>
+          <div><label>Instagram</label><input class="ltr" data-k="links.instagram"></div>
+          <div><label>البريد الإلكتروني</label><input class="ltr" data-k="links.email" placeholder="name@example.com"></div>
+        </div>
+        <label>نص أسفل الصفحة</label><input data-k="site.footer" placeholder="SPEEDING by CARLODZ">
+      </div>
+
+      <div class="card">
+        <h2>العرض والتحميل</h2>
+        <label class="switch"><input type="checkbox" data-k="site.show_count">إظهار عدد التحميلات</label>
+        <label class="switch"><input type="checkbox" data-k="site.show_sha">إظهار SHA-256 للتحقق من الملف</label>
+        <label class="switch"><input type="checkbox" data-k="site.show_all">إظهار قائمة كل الإصدارات</label>
+        <label class="switch"><input type="checkbox" data-k="site.downloads_off">إيقاف التحميل مؤقتاً (صيانة)</label>
+        <div class="grid2">
+          <div><label>رسالة الإيقاف (عربي)</label><input data-k="site.off_msg_ar"></div>
+          <div><label>Pause message (English)</label><input class="ltr" data-k="site.off_msg_en"></div>
+        </div>
+      </div>
+      <div class="savebar"><button class="btn amber" id="save">حفظ الإعدادات</button><span class="msg" id="smsg" style="margin:0"></span></div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" hidden></div>
+
 <script>
-const $=id=>document.getElementById(id), mb=n=>(n/1048576).toFixed(1)+' MB';
-async function load(){
-  const r=await fetch('/api/admin/me');
-  const ok=r.ok;$('login').hidden=ok;$('panel').hidden=!ok;$('mediaPanel').hidden=!ok;$('out').hidden=!ok;
-  if(ok){list();mlist()}
+const $=id=>document.getElementById(id),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const mb=n=>(n/1048576).toFixed(1)+' MB',gb=n=>n>=1073741824?(n/1073741824).toFixed(2)+' GB':mb(n);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+async function api(url,o={}){
+  const opt={method:o.method||'GET'};
+  if(o.json!==undefined){opt.method=o.method||'POST';opt.headers={'Content-Type':'application/json'};opt.body=JSON.stringify(o.json)}
+  const r=await fetch(url,opt);
+  if(r.status===401){gate(false);throw new Error('401')}
+  let d=null;try{d=await r.json()}catch{}
+  if(!r.ok)throw new Error((d&&d.error)||'HTTP '+r.status);
+  return d;
 }
-async function list(){
-  const d=await (await fetch('/api/releases')).json();const b=$('rows');b.replaceChildren();
-  d.forEach(r=>{
-    const tr=document.createElement('tr');
-    const c=t=>{const td=document.createElement('td');td.textContent=t;tr.append(td);return td};
-    c((r.kind==='extension'?'🧩 ':'💻 ')+'v'+r.version);c(r.filename);c(mb(r.size));c(r.downloads+' ↓');
-    const td=document.createElement('td'),x=document.createElement('button');
-    x.className='btn del';x.textContent='حذف';
-    x.onclick=async()=>{if(confirm('حذف v'+r.version+' ؟')){await fetch('/api/admin/releases/'+r.id,{method:'DELETE'});list()}};
-    td.append(x);tr.append(td);b.append(tr);
-  });
+let tt;function toast(m,bad){const t=$('toast');t.textContent=m;t.className='toast'+(bad?' bad':'');t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
+const copy=async(v,m)=>{try{await navigator.clipboard.writeText(v);toast(m||'تم النسخ')}catch{toast('تعذّر النسخ',1)}};
+
+/* ---- gate + tabs ---- */
+function gate(ok){$('login').hidden=ok;$('app').hidden=!ok}
+function tab(n){
+  if(!$$('[data-pane]').some(p=>p.dataset.pane===n))n='overview';
+  $$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==n);
+  $$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===n));
+  history.replaceState(null,'','#'+n);
+  ({overview:loadOverview,releases:loadReleases,media:loadMedia,site:loadSettings})[n]();
+}
+$$('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+async function boot(){
+  try{await api('/api/admin/me');gate(true);tab(location.hash.slice(1)||'overview')}catch{gate(false)}
 }
 $('go').onclick=async()=>{
-  const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('pw').value})});
-  if(r.ok){$('pw').value='';load()}else $('lmsg').textContent=r.status===429?'محاولات كثيرة، جرّب بعد قليل':'كلمة السر غلط';
+  try{await api('/api/login',{json:{password:$('pw').value}});$('pw').value='';$('lmsg').textContent='';boot()}
+  catch(e){$('lmsg').textContent=/429/.test(e.message)||/many/.test(e.message)?'محاولات كثيرة، جرّب بعد قليل':'كلمة السر غلط'}
 };
 $('pw').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
-$('out').onclick=async()=>{await fetch('/api/logout',{method:'POST'});load()};
+const logout=async()=>{await fetch('/api/logout',{method:'POST'});gate(false)};
+$('out').onclick=$('out2').onclick=logout;
+
+/* ---- overview ---- */
+async function loadOverview(){
+  try{
+    const s=await api('/api/admin/stats');
+    $('sTot').textContent=s.total.toLocaleString('en');$('sWeek').textContent=s.week.toLocaleString('en');
+    $('sRel').textContent=s.releases;$('sDb').textContent=gb(s.dbBytes);
+    const max=Math.max(1,...s.days.map(d=>d.n)),c=$('chart');c.replaceChildren();
+    s.days.forEach(d=>{const i=el('i',d.n?'':'z');i.style.height=Math.max(2,d.n/max*100)+'%';i.title=d.day+' — '+d.n;c.append(i)});
+    $('axA').textContent=s.days[0].day;$('axB').textContent=s.days[s.days.length-1].day;
+    $('space').textContent='الإصدارات: '+gb(s.releaseBytes)+' · الوسائط ('+s.media+'): '+gb(s.mediaBytes)+' · قاعدة بيانات Render المجانية محدودة (1GB تقريباً)، احذف الإصدارات القديمة لتوفير مساحة.';
+    const rs=await api('/api/admin/releases'),b=$('ovRows');b.replaceChildren();
+    rs.forEach(r=>{const tr=el('tr');
+      const c1=el('td','',('v'+r.version));c1.style.direction='ltr';
+      tr.append(c1,el('td','',r.kind==='extension'?'إضافة':'برنامج'),el('td','',String(r.downloads)),el('td','',mb(r.size)),el('td','',r.published?'منشور':'مخفي'));b.append(tr)});
+  }catch(e){if(e.message!=='401')toast('خطأ: '+e.message,1)}
+}
+$('reset').onclick=async()=>{if(confirm('تصفير كل عدّادات التحميل وسجلها؟')){await api('/api/admin/stats/reset',{json:{}});toast('تم التصفير');loadOverview()}};
+
+/* ---- releases ---- */
+async function loadReleases(){
+  const d=await api('/api/admin/releases'),box=$('relList');box.replaceChildren();
+  if(!d.length){box.append(el('p','msg','لا توجد إصدارات بعد'));return}
+  d.forEach(r=>{
+    const card=el('div','rel'+(r.published?'':' hide')),h=el('div','rel-h');
+    h.append(el('span','v','v'+r.version),el('span','badge',r.kind==='extension'?'إضافة':'برنامج'),el('span','badge '+(r.published?'ok':'off'),r.published?'منشور':'مخفي'));
+    const m=el('div','rel-m',[r.filename,mb(r.size),r.downloads+' ↓',new Date(r.created_at).toLocaleDateString('en-GB')].join(' · '));
+    const n=el('div','rel-n',r.notes||'');n.hidden=!r.notes;
+    const b=el('div','row-btns');
+    const mk=(t,cl,f)=>{const x=el('button','btn sm '+cl,t);x.onclick=f;b.append(x)};
+    mk('تعديل','ghost',()=>edit(card,r));
+    mk(r.published?'إخفاء':'إظهار','ghost',async()=>{await api('/api/admin/releases/'+r.id,{method:'PATCH',json:{published:!r.published}});loadReleases()});
+    mk('نسخ الرابط','ghost',()=>copy(location.origin+'/download/'+r.id,'تم نسخ رابط التحميل'));
+    if(r.sha256)mk('نسخ SHA-256','ghost',()=>copy(r.sha256));
+    mk('حذف','del',async()=>{if(confirm('حذف v'+r.version+' نهائياً؟')){await api('/api/admin/releases/'+r.id,{method:'DELETE'});toast('تم الحذف');loadReleases()}});
+    card.append(h,m,n,b);box.append(card);
+  });
+}
+function edit(card,r){
+  card.replaceChildren();
+  const v=el('input','ltr');v.value=r.version;const t=el('textarea');t.rows=3;t.value=r.notes||'';
+  const lv=el('label','','رقم الإصدار'),ln=el('label','','الملاحظات'),b=el('div','row-btns');
+  const s=el('button','btn sm','حفظ'),c=el('button','btn ghost sm','إلغاء');
+  s.onclick=async()=>{try{await api('/api/admin/releases/'+r.id,{method:'PATCH',json:{version:v.value,notes:t.value}});toast('تم الحفظ');loadReleases()}catch(e){toast(e.message,1)}};
+  c.onclick=loadReleases;b.append(s,c);card.append(lv,v,ln,t,b);
+}
 $('up').onclick=()=>{
   const f=$('file').files[0],v=$('ver').value.trim();
   if(!f||!v){$('umsg').textContent='حط رقم الإصدار واختر الملف';return}
@@ -90,7 +252,7 @@ $('up').onclick=()=>{
   x.upload.onprogress=e=>{if(e.lengthComputable)$('bar').value=e.loaded/e.total*100};
   x.onload=()=>{
     $('up').disabled=false;$('bar').hidden=true;
-    if(x.status===200){$('umsg').textContent='تم الرفع ✓';$('ver').value=$('notes').value=$('file').value='';list()}
+    if(x.status===200){$('umsg').textContent='تم الرفع ✓';$('ver').value=$('notes').value=$('file').value='';loadReleases()}
     else{let m='';try{m=JSON.parse(x.responseText).error}catch{}$('umsg').textContent='فشل الرفع: '+m}
   };
   x.onerror=()=>{$('up').disabled=false;$('umsg').textContent='خطأ في الاتصال'};
@@ -98,44 +260,76 @@ $('up').onclick=()=>{
 };
 
 /* ---- media ---- */
-async function mlist(){
-  const d=await (await fetch('/api/media')).json();const g=$('mgrid');g.replaceChildren();
-  if(!d.length){const p=document.createElement('p');p.className='msg';p.textContent='ما كاين حتى وسيط بعد';g.append(p);return}
-  d.forEach(m=>{
-    const f=document.createElement('div');f.className='mitem';
-    let el;
-    if(m.kind==='video'){el=document.createElement('video');el.src='/media/'+m.id+'#t=0.5';el.preload='metadata';el.muted=true;el.controls=true}
-    else{el=document.createElement('img');el.src='/media/'+m.id;el.loading='lazy';el.alt=''}
-    const cap=document.createElement('span');cap.textContent=(m.kind==='video'?'🎬 ':'🖼 ')+m.filename+' · '+mb(m.size);
-    const x=document.createElement('button');x.className='btn del';x.textContent='حذف';
-    x.onclick=async()=>{if(confirm('حذف '+m.filename+' ؟')){await fetch('/api/admin/media/'+m.id,{method:'DELETE'});mlist()}};
-    f.append(el,cap,x);g.append(f);
+let MEDIA=[];
+async function loadMedia(){
+  MEDIA=await api('/api/media');const g=$('mgrid');g.replaceChildren();
+  if(!MEDIA.length){g.append(el('p','msg','ما كاين حتى وسيط بعد'));return}
+  const firstImg=MEDIA.find(m=>m.kind==='image');
+  MEDIA.forEach((m,i)=>{
+    const f=el('div','mitem');let e;
+    if(m.kind==='video'){e=el('video');e.src='/media/'+m.id+'#t=0.5';e.preload='metadata';e.muted=true;e.controls=true}
+    else{e=el('img');e.src='/media/'+m.id;e.loading='lazy';e.alt=''}
+    f.append(e);
+    if(firstImg===m)f.append(el('span','first','★ تظهر في أعلى الصفحة'));
+    f.append(el('span','nm',(m.kind==='video'?'🎬 ':'🖼 ')+m.filename+' · '+mb(m.size)));
+    if(m.kind==='image'){const c=el('input');c.placeholder='وصف الصورة (اختياري)';c.value=m.caption||'';c.maxLength=200;
+      c.onchange=async()=>{try{await api('/api/admin/media/'+m.id,{method:'PATCH',json:{caption:c.value}});toast('تم حفظ الوصف')}catch(e){toast(e.message,1)}};f.append(c)}
+    const a=el('div','acts');
+    const mv=(t,d)=>{const x=el('button','btn ghost sm',t);x.disabled=i+d<0||i+d>=MEDIA.length;x.onclick=async()=>{const ids=MEDIA.map(z=>z.id);[ids[i],ids[i+d]]=[ids[i+d],ids[i]];await api('/api/admin/media-order',{json:{ids}});loadMedia()};a.append(x)};
+    mv('→',-1);mv('←',1);
+    const x=el('button','btn del sm','حذف');x.onclick=async()=>{if(confirm('حذف '+m.filename+' ؟')){await api('/api/admin/media/'+m.id,{method:'DELETE'});loadMedia()}};
+    a.append(x);f.append(a);g.append(f);
   });
 }
-$('mup').onclick=async()=>{
-  const files=[...$('mfiles').files];
-  if(!files.length){$('mmsg').textContent='اختر ملف واحد على الأقل';return}
-  $('mup').disabled=true;$('mbar').hidden=false;
-  let ok=0,fail=[];
+async function uploadMedia(files){
+  files=[...files];if(!files.length)return;
+  $('mbar').hidden=false;let ok=0,fail=[];
   for(let i=0;i<files.length;i++){
-    const f=files[i];
-    $('mmsg').textContent='('+(i+1)+'/'+files.length+') '+f.name;
-    $('mbar').value=0;
+    const f=files[i];$('mmsg').textContent='('+(i+1)+'/'+files.length+') '+f.name;$('mbar').value=0;
     const res=await new Promise(done=>{
       const fd=new FormData();fd.append('file',f);
       const x=new XMLHttpRequest();x.open('POST','/api/admin/media');
       x.upload.onprogress=e=>{if(e.lengthComputable)$('mbar').value=e.loaded/e.total*100};
       x.onload=()=>{let m='';try{m=JSON.parse(x.responseText).error}catch{}done(x.status===200?'':(m||'خطأ '+x.status))};
-      x.onerror=()=>done('خطأ في الاتصال');
-      x.send(fd);
+      x.onerror=()=>done('خطأ في الاتصال');x.send(fd);
     });
     if(res)fail.push(f.name+' ('+res+')');else ok++;
   }
-  $('mup').disabled=false;$('mbar').hidden=true;$('mfiles').value='';
-  $('mmsg').textContent='تم رفع '+ok+' ✓'+(fail.length?' — فشل: '+fail.join('، '):'');
-  mlist();
+  $('mbar').hidden=true;$('mfiles').value='';
+  $('mmsg').textContent='تم رفع '+ok+' ✓'+(fail.length?' — فشل: '+fail.join('، '):'');loadMedia();
+}
+$('mfiles').onchange=e=>uploadMedia(e.target.files);
+const dr=$('drop');
+['dragenter','dragover'].forEach(n=>dr.addEventListener(n,e=>{e.preventDefault();dr.classList.add('on')}));
+['dragleave','drop'].forEach(n=>dr.addEventListener(n,e=>{e.preventDefault();dr.classList.remove('on')}));
+dr.addEventListener('drop',e=>uploadMedia(e.dataTransfer.files));
+
+/* ---- settings ---- */
+const getp=(o,p)=>p.split('.').reduce((a,k)=>a&&a[k],o);
+const setp=(o,p,v)=>{const k=p.split('.');k.slice(0,-1).reduce((a,x)=>a[x]=a[x]||{},o)[k.at(-1)]=v};
+function faqRow(f={}){
+  const r=el('div','faqrow'),g=el('div','grid2');
+  const f1=(k,ph,ltr,ta)=>{const w=el('div'),i=el(ta?'textarea':'input',ltr?'ltr':'');if(ta)i.rows=3;i.placeholder=ph;i.dataset.f=k;i.value=f[k]||'';w.append(i);return w};
+  g.append(f1('qa','السؤال (عربي)'),f1('qe','Question (English)',1),f1('aa','الجواب (عربي)',0,1),f1('ae','Answer (English)',1,1));
+  const d=el('button','btn del sm','حذف السؤال');d.style.marginTop='10px';d.onclick=()=>r.remove();
+  r.append(g,d);return r;
+}
+async function loadSettings(){
+  const S=await api('/api/admin/settings');
+  $$('[data-k]').forEach(i=>{const v=getp(S,i.dataset.k);if(i.type==='checkbox')i.checked=!!v;else i.value=v??''});
+  $('faqRows').replaceChildren(...(S.faq||[]).map(faqRow));
+}
+$('faqAdd').onclick=()=>$('faqRows').append(faqRow());
+$('save').onclick=async()=>{
+  const S={faq:[]};
+  $$('[data-k]').forEach(i=>setp(S,i.dataset.k,i.type==='checkbox'?i.checked:i.value));
+  $$('.faqrow').forEach(r=>{const f={};$$('[data-f]',r).forEach(i=>f[i.dataset.f]=i.value);S.faq.push(f)});
+  $('save').disabled=true;
+  try{await api('/api/admin/settings',{method:'PUT',json:S});toast('تم الحفظ ✓');loadSettings()}
+  catch(e){toast('فشل الحفظ: '+e.message,1)}
+  $('save').disabled=false;
 };
-load();
+boot();
 </script>
 </body>
 </html>

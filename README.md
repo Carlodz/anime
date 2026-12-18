@@ -26,3 +26,11 @@ Tip: compress the video (H.264 mp4, ~720p) to save database space.
 ## Browser extension
 In `/admin` choose file type "الإضافة" and upload a `.zip` / `.crx` / `.7z`. The home page then shows an extension section
 with a download button (`/download/latest-extension`) and install steps. Prefer `.zip` (browsers/Windows open it without extra tools).
+
+## Admin panel (v2)
+`/admin` now has 4 tabs:
+- **Overview** – total / 7-day downloads, 30-day chart, per-release table, DB size, reset counters.
+- **Releases** – upload, edit version + notes, hide/show (unpublished releases are not downloadable), copy direct link / SHA-256, delete.
+- **Media** – drag & drop upload, reorder (first image = hero screenshot), per-image captions.
+- **Site settings** – announcement bar, headline/subtitle (ar/en), system requirements, FAQ, social links, footer text, show/hide download count / SHA / version list, pause downloads (maintenance).
+Settings are stored in the `settings` table; download history in `downloads_log` (tables are created automatically on start).

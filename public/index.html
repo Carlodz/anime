@@ -9,11 +9,11 @@
 <link rel="stylesheet" href="home.css">
 </head>
 <body>
+<div class="ann" id="ann" hidden><span id="annT"></span> <a id="annL" href="#" target="_blank" rel="noopener" hidden>›</a></div>
 <div class="hero">
-  <div class="lines" aria-hidden="true"></div>
   <nav><div class="wrap">
     <a class="mark" href="/"><img src="logo.png" alt=""><span>S<b>P</b>EED<b>ING</b></span></a>
-    <div class="links"><a href="#steps" data-i="stT"></a><a href="#ext" data-i="extT"></a><a href="#all" data-i="verT"></a></div>
+    <div class="links"><a href="#steps" data-i="stT"></a><a href="#req" id="nReq" data-i="reqT"></a><a href="#ext" id="nExt" data-i="extT"></a><a href="#faq" id="nFaq" data-i="faqT"></a><a href="#all" id="nAll" data-i="verT"></a></div>
     <div class="nav-r"><button class="lang" id="lang" aria-label="Language">EN</button><a class="pill off" id="dl2" href="/download/latest" data-i="dl"></a></div>
   </div></nav>
   <div class="wrap hero-grid">
@@ -30,9 +30,7 @@
     </div>
     <div class="deckwrap"><div class="deck" id="deck">
       <svg class="gauge" viewBox="0 0 400 400" role="img" aria-label="SPEEDING">
-        <defs>
-          <linearGradient id="g1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#b9b3ff"/><stop offset="1" stop-color="#5b4bff"/></linearGradient>
-        </defs>
+        <defs><linearGradient id="g1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#6c63ff"/><stop offset="1" stop-color="#cfcbff"/></linearGradient></defs>
         <path class="ticks" pathLength="100" d="M74.1 325.9A178 178 0 1 1 325.9 325.9"/>
         <path class="track" pathLength="100" d="M101 299A140 140 0 1 1 299 299"/>
         <path class="fill" pathLength="100" d="M101 299A140 140 0 1 1 299 299"/>
@@ -50,11 +48,16 @@
 
   <section class="steps" id="steps">
     <h2 data-i="stT"></h2>
-    <div class="row3">
+    <div class="route">
       <div class="step"><span class="n">1</span><h3 data-i="s1t"></h3><p data-i="s1d"></p></div>
       <div class="step"><span class="n">2</span><h3 data-i="s2t"></h3><p data-i="s2d"></p></div>
       <div class="step"><span class="n">3</span><h3 data-i="s3t"></h3><p data-i="s3d"></p></div>
     </div>
+  </section>
+
+  <section id="req" hidden>
+    <h2 data-i="reqT"></h2>
+    <ul class="req" id="reqL"></ul>
   </section>
 
   <section id="ext" hidden>
@@ -67,79 +70,121 @@
     </div>
   </section>
 
+  <section id="faq" hidden>
+    <h2 data-i="faqT"></h2>
+    <div class="faq" id="faqL"></div>
+  </section>
+
   <section id="all"><div id="list" hidden>
     <h2 data-i="verT"></h2>
     <div class="rows" id="rows"></div>
   </div></section>
 </main>
-<footer>SPEEDING by CARLODZ</footer>
+<footer><div class="wrap">
+  <div class="flinks" id="flinks"></div>
+  <div id="ftxt">SPEEDING by CARLODZ</div>
+</div></footer>
 <dialog id="lb" aria-label="Screenshot">
   <button class="lb-x" id="lbx" aria-label="Close">✕</button>
   <button class="lb-n lb-p" id="lbp" aria-label="Previous">‹</button>
   <img id="lbi" alt="">
+  <p id="lbc"></p>
   <button class="lb-n lb-nx" id="lbn" aria-label="Next">›</button>
 </dialog>
 <script>
 const T={
-ar:{stT:"التثبيت في 3 خطوات",s1t:"حمّل الملف",s1d:"اضغط زر التحميل واحفظ الملف على جهازك.",s2t:"شغّل المثبّت",s2d:"افتح الملف المحمّل ووافق على تشغيله في ويندوز.",s3t:"افتح SPEEDING",s3d:"بعد التثبيت شغّل البرنامج من قائمة ابدأ.",h1:"حمّل SPEEDING لويندوز",lead:"حمّل آخر نسخة وثبّتها.",dl:"تحميل",verT:"كل الإصدارات",none:"لا يوجد إصدار بعد",chk:"التحقق من الملف (SHA-256)",dls:"تحميل",vidT:"شاهد البرنامج",galT:"لقطات من البرنامج",extT:"إضافة المتصفح",extD:"ثبّت إضافة SPEEDING على متصفحك.",extB:"تحميل الإضافة",e1:"حمّل الملف وفك ضغطه إذا كان مضغوطاً.",e2:"افتح صفحة الإضافات في متصفحك (chrome://extensions) وفعّل وضع المطوّر.",e3:"اضغط «تحميل إضافة غير مضغوطة» واختر مجلد الإضافة."},
-en:{stT:"Install in 3 steps",s1t:"Download the file",s1d:"Press the download button and save the file to your PC.",s2t:"Run the installer",s2d:"Open the downloaded file and allow it to run in Windows.",s3t:"Open SPEEDING",s3d:"After installing, launch it from the Start menu.",h1:"Download SPEEDING for Windows",lead:"Get the latest version and install it.",dl:"Download",verT:"All releases",none:"No release yet",chk:"Verify file (SHA-256)",dls:"downloads",vidT:"Watch the app",galT:"Screenshots",extT:"Browser extension",extD:"Install the SPEEDING extension in your browser.",extB:"Download extension",e1:"Download the file and unzip it if it is compressed.",e2:"Open your browser\u2019s extensions page (chrome://extensions) and turn on Developer mode.",e3:"Click “Load unpacked” and choose the extension folder."}};
-let ext=[],media=[],lang=localStorage.getItem('lang')||'ar',rel=[];
+ar:{stT:"التثبيت في 3 خطوات",s1t:"حمّل الملف",s1d:"اضغط زر التحميل واحفظ الملف على جهازك.",s2t:"شغّل المثبّت",s2d:"افتح الملف المحمّل ووافق على تشغيله في ويندوز.",s3t:"افتح SPEEDING",s3d:"بعد التثبيت شغّل البرنامج من قائمة ابدأ.",h1:"حمّل SPEEDING لويندوز",lead:"حمّل آخر نسخة وثبّتها.",dl:"تحميل",verT:"كل الإصدارات",none:"لا يوجد إصدار بعد",off:"التحميل متوقف مؤقتاً",chk:"التحقق من الملف (SHA-256)",dls:"تحميل",vidT:"شاهد البرنامج",galT:"لقطات من البرنامج",extT:"إضافة المتصفح",extD:"ثبّت إضافة SPEEDING على متصفحك.",extB:"تحميل الإضافة",e1:"حمّل الملف وفك ضغطه إذا كان مضغوطاً.",e2:"افتح صفحة الإضافات في متصفحك (chrome://extensions) وفعّل وضع المطوّر.",e3:"اضغط «تحميل إضافة غير مضغوطة» واختر مجلد الإضافة.",reqT:"متطلبات التشغيل",faqT:"أسئلة شائعة"},
+en:{stT:"Install in 3 steps",s1t:"Download the file",s1d:"Press the download button and save the file to your PC.",s2t:"Run the installer",s2d:"Open the downloaded file and allow it to run in Windows.",s3t:"Open SPEEDING",s3d:"After installing, launch it from the Start menu.",h1:"Download SPEEDING for Windows",lead:"Get the latest version and install it.",dl:"Download",verT:"All releases",none:"No release yet",off:"Downloads are temporarily off",chk:"Verify file (SHA-256)",dls:"downloads",vidT:"Watch the app",galT:"Screenshots",extT:"Browser extension",extD:"Install the SPEEDING extension in your browser.",extB:"Download extension",e1:"Download the file and unzip it if it is compressed.",e2:"Open your browser\u2019s extensions page (chrome://extensions) and turn on Developer mode.",e3:"Click “Load unpacked” and choose the extension folder.",reqT:"System requirements",faqT:"FAQ"}};
+const $=id=>document.getElementById(id);
+let ext=[],media=[],lang=localStorage.getItem('lang')||'ar',rel=[],S=null;
 const mb=n=>(n/1048576).toFixed(1)+' MB';
 const fmt=d=>new Date(d).toLocaleDateString(lang==='ar'?'ar-DZ':'en-GB',{year:'numeric',month:'short',day:'numeric'});
+const pick=(o,k)=>(o&&(o[k+'_'+lang]||''))||'';
 function render(){
-  const t=T[lang],L=rel[0];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  const t=T[lang],L=rel[0],site=(S&&S.site)||{},off=!!site.downloads_off;
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
   document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t[e.dataset.i]);
-  document.getElementById('lang').textContent=lang==='ar'?'EN':'العربية';
-  document.getElementById('dl').classList.toggle('off',!L);
-  document.getElementById('dl2').classList.toggle('off',!L);
-  document.getElementById('meta').classList.toggle('win',!!L);document.getElementById('meta').textContent=L?'v'+L.version+' · '+mb(L.size)+' · Windows':t.none;
+  if(S){
+    const h=pick(S.hero,'h1'),l=pick(S.hero,'lead');
+    if(h)document.querySelector('h1').textContent=h;
+    if(l)document.querySelector('.lead').textContent=l;
+  }
+  $('lang').textContent=lang==='ar'?'EN':'العربية';
+  const can=!!L&&!off;
+  $('dl').classList.toggle('off',!can);$('dl2').classList.toggle('off',!can);
+  $('meta').classList.toggle('win',!!L&&!off);
+  $('meta').textContent=off?(pick(site,'off_msg')||t.off):L?'v'+L.version+' · '+mb(L.size)+' · Windows':t.none;
   const tot=rel.reduce((a,r)=>a+(+r.downloads||0),0);
-  document.getElementById('cnt').hidden=!(L&&tot>0);
-  document.getElementById('cn').textContent=tot.toLocaleString(lang==='ar'?'ar-DZ':'en-US');
-  document.getElementById('cl').textContent=t.dls;
-  document.getElementById('sha').hidden=!(L&&L.sha256);
-  if(L&&L.sha256)document.getElementById('h').textContent=L.sha256;
-  document.getElementById('ext').hidden=!ext.length;
-  if(ext[0])document.getElementById('extm').textContent='v'+ext[0].version+' · '+mb(ext[0].size);
-  document.getElementById('list').hidden=rel.length<2;
-  const rows=document.getElementById('rows');rows.replaceChildren();
+  $('cnt').hidden=!(L&&tot>0)||site.show_count===false;
+  $('cn').textContent=tot.toLocaleString(lang==='ar'?'ar-DZ':'en-US');$('cl').textContent=t.dls;
+  $('sha').hidden=!(L&&L.sha256)||site.show_sha===false;
+  if(L&&L.sha256)$('h').textContent=L.sha256;
+  $('ext').hidden=!ext.length;$('nExt').hidden=!ext.length;
+  if(ext[0])$('extm').textContent='v'+ext[0].version+' · '+mb(ext[0].size);
+  const showAll=rel.length>1&&site.show_all!==false;
+  $('list').hidden=!showAll;$('nAll').hidden=!showAll;
+  const rows=$('rows');rows.replaceChildren();
   rel.forEach(r=>{
     const d=document.createElement('div');d.className='row';
     const v=document.createElement('span');v.className='v';v.textContent='v'+r.version;
     const i=document.createElement('span');i.className='i';i.textContent=[fmt(r.created_at),mb(r.size),r.downloads>0?r.downloads.toLocaleString()+' ↓':'',r.notes].filter(Boolean).join(' · ');
     const a=document.createElement('a');a.href='/download/'+r.id;a.textContent=t.dl;
-    d.append(v,i,a);rows.append(d);
+    d.append(v,i);if(!off)d.append(a);rows.append(d);
   });
+  if(!S)return;
+  // announcement
+  const msg=S.announce[lang]||'';
+  $('ann').hidden=!(S.announce.on&&msg);$('annT').textContent=msg;
+  $('annL').hidden=!S.announce.link;if(S.announce.link)$('annL').href=S.announce.link;
+  // requirements
+  const rq=(S.req[lang]||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  $('req').hidden=!rq.length;$('nReq').hidden=!rq.length;
+  $('reqL').replaceChildren(...rq.map(x=>{const li=document.createElement('li');li.textContent=x;return li}));
+  // faq
+  const fq=(S.faq||[]).filter(f=>f['q'+lang[0]]&&f['a'+lang[0]]);
+  $('faq').hidden=!fq.length;$('nFaq').hidden=!fq.length;
+  $('faqL').replaceChildren(...fq.map(f=>{
+    const d=document.createElement('details'),s=document.createElement('summary'),p=document.createElement('p');
+    s.textContent=f['q'+lang[0]];p.textContent=f['a'+lang[0]];d.append(s,p);return d;
+  }));
+  // footer
+  const names={discord:'Discord',telegram:'Telegram',youtube:'YouTube',facebook:'Facebook',instagram:'Instagram',email:lang==='ar'?'البريد':'Email'};
+  $('flinks').replaceChildren(...Object.keys(names).filter(k=>S.links[k]).map(k=>{
+    const a=document.createElement('a');a.textContent=names[k];a.href=k==='email'?'mailto:'+S.links[k]:S.links[k];
+    if(k!=='email'){a.target='_blank';a.rel='noopener'}return a;
+  }));
+  if(site.footer)$('ftxt').textContent=site.footer;
 }
-document.getElementById('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('lang',lang);render()};
+$('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('lang',lang);render();buildGallery()};
 
 /* ---- gallery ---- */
 const imgs=()=>media.filter(m=>m.kind==='image'),vids=()=>media.filter(m=>m.kind==='video');
-let cur=0;const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
-function show(i){const a=imgs();cur=(i+a.length)%a.length;lbi.src='/media/'+a[cur].id}
+let cur=0;const lb=$('lb'),lbi=$('lbi');
+function show(i){const a=imgs();cur=(i+a.length)%a.length;lbi.src='/media/'+a[cur].id;$('lbc').textContent=a[cur].caption||''}
 function buildGallery(){
-  const I=imgs(),V=vids(),g=document.getElementById('vgrid'),st=document.getElementById('strip');
-  document.getElementById('gallery').hidden=!media.length;
-  document.getElementById('vids').hidden=!V.length;
-  document.getElementById('shots').hidden=!I.length;
+  const I=imgs(),V=vids(),g=$('vgrid'),st=$('strip');
+  $('gallery').hidden=!media.length;$('vids').hidden=!V.length;$('shots').hidden=!I.length;
   g.replaceChildren();st.replaceChildren();
   V.forEach(v=>{const el=document.createElement('video');el.src='/media/'+v.id;el.controls=true;el.preload='metadata';el.playsInline=true;g.append(el)});
   g.classList.toggle('one',V.length===1);
-  const dk=document.getElementById('deck');
-  if(I[0]){const im=document.createElement('img');im.src='/media/'+I[0].id;im.alt='';dk.replaceChildren(im);dk.classList.add('shot-on')}
+  const dk=$('deck');
+  if(I[0]&&!dk.classList.contains('shot-on')){const im=document.createElement('img');im.src='/media/'+I[0].id;im.alt='';dk.replaceChildren(im);dk.classList.add('shot-on')}
   I.forEach((m,i)=>{
-    const b=document.createElement('button');b.className='shot';b.type='button';
-    const im=document.createElement('img');im.src='/media/'+m.id;im.alt='';im.loading='lazy';
-    b.append(im);b.onclick=()=>{show(i);lb.showModal()};st.append(b);
+    const f=document.createElement('figure'),b=document.createElement('button');b.className='shot';b.type='button';
+    const im=document.createElement('img');im.src='/media/'+m.id;im.alt=m.caption||'';im.loading='lazy';
+    b.append(im);b.onclick=()=>{show(i);lb.showModal()};f.append(b);
+    if(m.caption){const c=document.createElement('figcaption');c.textContent=m.caption;f.append(c)}
+    st.append(f);
   });
 }
-document.getElementById('lbx').onclick=()=>lb.close();
-document.getElementById('lbp').onclick=()=>show(cur+(document.documentElement.dir==='rtl'?1:-1));
-document.getElementById('lbn').onclick=()=>show(cur+(document.documentElement.dir==='rtl'?-1:1));
+$('lbx').onclick=()=>lb.close();
+$('lbp').onclick=()=>show(cur+(document.documentElement.dir==='rtl'?1:-1));
+$('lbn').onclick=()=>show(cur+(document.documentElement.dir==='rtl'?-1:1));
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 lb.addEventListener('close',()=>{lbi.removeAttribute('src')});
-lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')document.getElementById('lbp').click();if(e.key==='ArrowRight')document.getElementById('lbn').click()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')$('lbp').click();if(e.key==='ArrowRight')$('lbn').click()});
 fetch('/api/media').then(r=>r.json()).then(d=>{media=Array.isArray(d)?d:[];buildGallery()}).catch(()=>{});
+fetch('/api/settings').then(r=>r.json()).then(d=>{S=d;render()}).catch(()=>{});
 render();
 fetch('/api/releases').then(r=>r.json()).then(d=>{d=Array.isArray(d)?d:[];rel=d.filter(r=>r.kind!=='extension');ext=d.filter(r=>r.kind==='extension');render()}).catch(()=>{});
 </script>
