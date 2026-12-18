@@ -391,3 +391,29 @@ dialog#updD .meta{margin-top:0;margin-bottom:6px;color:#ece9ff}
 .lang .flag{display:inline-flex;flex:none}
 .lang .flag svg{width:24px;height:16px;border-radius:3px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
 @media(max-width:520px){.lang .flag svg{width:22px;height:15px}}
+
+/* fit one screen on laptops: content sits higher, tighter spacing, no scroll */
+@media(min-width:900px){
+  .hero-grid{align-content:start;padding-top:clamp(0px,3vh,28px)}
+  .hero-foot{min-height:56px;padding-block:6px}
+}
+@media(min-width:900px) and (max-height:820px){
+  nav .wrap{height:64px}
+  .introD{line-height:1.65;margin-bottom:12px;font-size:clamp(15px,1.3vw,18px)}
+  .feats{margin-bottom:14px;gap:6px}
+  .feats li{padding:6px 12px}
+  .hcar{margin-top:14px}
+  .hshot{aspect-ratio:2.2/1}
+  .sha{margin-top:12px}
+  .hero-foot{min-height:44px}
+  .deckwrap{align-self:start}
+}
+/* only scroll on really short windows */
+@media(min-width:900px) and (min-height:600px){
+  html,body{height:100%;overflow:hidden}
+  .hero{min-height:0}
+}
+
+@media(min-width:900px){.copy{align-self:start;padding-top:clamp(8px,2vh,24px)}}
+/* the portrait spacer must never be taller than the window (it caused the extra scroll) */
+@media(min-width:900px){.deckwrap{width:min(100%,540px,calc(100vh - 200px));width:min(100%,540px,calc(100dvh - 200px))}}
