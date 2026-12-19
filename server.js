@@ -259,7 +259,7 @@ app.get('/api/admin/stats', needAdmin, async (req, res) => {
       pool.query('select coalesce(sum(downloads),0)::int n from releases'),
       pool.query("select count(*)::int n from downloads_log where at > now() - interval '7 days'"),
       pool.query('select count(*)::int n, coalesce(sum(size),0)::bigint bytes from releases where ready'),
-      pool.query("select to_char(d,'YYYY-MM-DD') day, count(l.id)::int n from generate_series(current_date-29, current_date, interval '1 day') d left join downloads_log l on l.at::date = d::date group by d order by d"),
+      pool.query("select to_char(d,'YYYY-MM-DD') as day, count(l.id)::int n from generate_series(current_date-29, current_date, interval '1 day') d left join downloads_log l on l.at::date = d::date group by d order by d"),
       pool.query('select pg_database_size(current_database())::bigint bytes'),
       pool.query('select count(*)::int n, coalesce(sum(size),0)::bigint bytes from media where ready'),
     ]);
@@ -394,6 +394,9 @@ app.post('/api/admin/media-order', needAdmin, J, async (req, res) => {
   if (ids.length) await pool.query('update media m set sort=o.ord from unnest($1::int[]) with ordinality as o(id,ord) where m.id=o.id', [ids]);
   res.json({ ok: true });
 });
+
+/* ---------- phone <-> PC relay (QR link between the Android app and SPEEDING for Windows) ---------- */
+require('./relay')(app);
 
 /* ---------- static ---------- */
 app.get('/admin', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin.html')));
