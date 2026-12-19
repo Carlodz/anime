@@ -68,12 +68,12 @@
         <h2>رفع إصدار جديد</h2>
         <div class="grid2">
           <div><label for="ver">رقم الإصدار (مثلاً 2.2.6)</label><input id="ver" class="ltr"></div>
-          <div><label for="kind">نوع الملف</label><select id="kind"><option value="app">البرنامج (.exe / .msi / .zip)</option><option value="extension">الإضافة (.zip / .crx / .7z)</option></select></div>
+          <div><label for="kind">نوع الملف</label><select id="kind"><option value="app">البرنامج (.exe / .msi / .zip)</option><option value="android">تطبيق أندرويد (.apk)</option><option value="extension">الإضافة (.zip / .crx / .7z)</option></select></div>
         </div>
         <label for="notes">ملاحظات الإصدار</label>
         <textarea id="notes" rows="3"></textarea>
         <label for="file">الملف</label>
-        <input id="file" type="file" accept=".exe,.msi,.zip,.crx,.7z">
+        <input id="file" type="file" accept=".exe,.msi,.zip,.crx,.7z,.apk">
         <progress id="bar" value="0" max="100" hidden></progress>
         <div class="row-btns"><button class="btn" id="up">رفع</button></div>
         <p class="msg" id="umsg"></p>
@@ -185,6 +185,7 @@ async function api(url,o={}){
   return d;
 }
 let tt;function toast(m,bad){const t=$('toast');t.textContent=m;t.className='toast'+(bad?' bad':'');t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
+const kindName=k=>k==='extension'?'إضافة':k==='android'?'أندرويد':'برنامج';
 const copy=async(v,m)=>{try{await navigator.clipboard.writeText(v);toast(m||'تم النسخ')}catch{toast('تعذّر النسخ',1)}};
 
 /* ---- gate + tabs ---- */
@@ -221,7 +222,7 @@ async function loadOverview(){
     const rs=await api('/api/admin/releases'),b=$('ovRows');b.replaceChildren();
     rs.forEach(r=>{const tr=el('tr');
       const c1=el('td','',('v'+r.version));c1.style.direction='ltr';
-      tr.append(c1,el('td','',r.kind==='extension'?'إضافة':'برنامج'),el('td','',String(r.downloads)),el('td','',mb(r.size)),el('td','',r.published?'منشور':'مخفي'));b.append(tr)});
+      tr.append(c1,el('td','',kindName(r.kind)),el('td','',String(r.downloads)),el('td','',mb(r.size)),el('td','',r.published?'منشور':'مخفي'));b.append(tr)});
   }catch(e){if(e.message!=='401')toast('خطأ: '+e.message,1)}
 }
 $('reset').onclick=async()=>{if(confirm('تصفير كل عدّادات التحميل وسجلها؟')){await api('/api/admin/stats/reset',{json:{}});toast('تم التصفير');loadOverview()}};
@@ -232,7 +233,7 @@ async function loadReleases(){
   if(!d.length){box.append(el('p','msg','لا توجد إصدارات بعد'));return}
   d.forEach(r=>{
     const card=el('div','rel'+(r.published?'':' hide')),h=el('div','rel-h');
-    h.append(el('span','v','v'+r.version),el('span','badge',r.kind==='extension'?'إضافة':'برنامج'),el('span','badge '+(r.published?'ok':'off'),r.published?'منشور':'مخفي'));
+    h.append(el('span','v','v'+r.version),el('span','badge',kindName(r.kind)),el('span','badge '+(r.published?'ok':'off'),r.published?'منشور':'مخفي'));
     const m=el('div','rel-m',[r.filename,mb(r.size),r.downloads+' ↓',new Date(r.created_at).toLocaleDateString('en-GB')].join(' · '));
     const n=el('div','rel-n',r.notes||'');n.hidden=!r.notes;
     const b=el('div','row-btns');

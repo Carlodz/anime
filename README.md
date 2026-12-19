@@ -34,3 +34,8 @@ with a download button (`/download/latest-extension`) and install steps. Prefer 
 - **Media** – drag & drop upload, reorder (first image = hero screenshot), per-image captions.
 - **Site settings** – announcement bar, headline/subtitle (ar/en), system requirements, FAQ, social links, footer text, show/hide download count / SHA / version list, pause downloads (maintenance).
 Settings are stored in the `settings` table; download history in `downloads_log` (tables are created automatically on start).
+
+## Android app (APK)
+In `/admin` → Releases choose file type "تطبيق أندرويد (.apk)", enter the version and upload the `.apk`.
+The home page automatically shows a "Download for Android" button (`/download/latest-android`) with the newest published APK —
+nothing else to sync. Hide/delete the release in the panel to remove the button.

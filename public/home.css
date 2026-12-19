@@ -417,3 +417,15 @@ dialog#updD .meta{margin-top:0;margin-bottom:6px;color:#ece9ff}
 @media(min-width:900px){.copy{align-self:start;padding-top:clamp(8px,2vh,24px)}}
 /* the portrait spacer must never be taller than the window (it caused the extra scroll) */
 @media(min-width:900px){.deckwrap{width:min(100%,540px,calc(100vh - 200px));width:min(100%,540px,calc(100dvh - 200px))}}
+dialog#andD{border:0;padding:0;background:transparent;width:min(92vw,560px);max-width:none;overflow:visible;color:#fff;margin:auto}
+dialog#andD::backdrop{background:rgba(21,16,58,.72);backdrop-filter:blur(4px)}
+dialog#andD[open]{animation:extpop .22s ease}
+@keyframes extpop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+dialog#andD .ext-box{position:relative;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+dialog#andD h2{color:#fff;margin-top:0}
+.ext-x{position:absolute;top:14px;inset-inline-end:14px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-size:15px;cursor:pointer}
+.ext-x:hover{background:#fff;color:var(--ink)}
+.ext-box .cta.off{background:rgba(255,255,255,.2);color:#d9d5ff;pointer-events:none}
+@media(max-width:899px){.links{display:flex}.links a{display:none}}
+@media(prefers-reduced-motion:reduce){dialog#andD[open]{animation:none}}
+dialog#andD{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important;outline:0}

@@ -165,7 +165,7 @@ async function sendFile(req, res, row) {
   if (!row) return res.status(404).send('Not found');
   const st = await getSettings();
   if (st.site.downloads_off) return res.status(503).type('text/plain; charset=utf-8').send(st.site.off_msg_ar || st.site.off_msg_en || 'Downloads are temporarily unavailable.');
-  res.setHeader('Content-Type', 'application/octet-stream');
+  res.setHeader('Content-Type', /\.apk$/i.test(row.filename) ? 'application/vnd.android.package-archive' : 'application/octet-stream');
   res.setHeader('Content-Length', row.size);
   res.setHeader('Content-Disposition', `attachment; filename="${row.filename}"`);
   let closed = false;
@@ -187,6 +187,7 @@ const latest = (kind) => async (req, res) => {
 };
 app.get('/download/latest', latest('app'));
 app.get('/download/latest-extension', latest('extension'));
+app.get('/download/latest-android', latest('android'));
 app.get('/download/:id(\\d+)', async (req, res) => {
   const { rows } = await pool.query('select id,version,filename,size from releases where ready and published and id=$1', [req.params.id]);
   sendFile(req, res, rows[0]);
@@ -202,8 +203,8 @@ app.post('/api/admin/upload', needAdmin, (req, res) => {
   bb.on('field', (k, v) => { fields[k] = String(v).slice(0, 4000); });
   bb.on('file', (name, file, info) => {
     const filename = path.basename(info.filename || 'file').replace(/[^\w.\- ]/g, '_');
-    const kind = fields.kind === 'extension' ? 'extension' : 'app';
-    const okExt = kind === 'extension' ? /\.(zip|crx|7z)$/i : /\.(exe|msi|zip)$/i;
+    const kind = fields.kind === 'extension' ? 'extension' : fields.kind === 'android' ? 'android' : 'app';
+    const okExt = kind === 'extension' ? /\.(zip|crx|7z)$/i : kind === 'android' ? /\.apk$/i : /\.(exe|msi|zip)$/i;
     if (!okExt.test(filename) || !fields.version) { file.resume(); return; }
     job = (async () => {
       const ins = await pool.query('insert into releases(version,notes,filename,kind) values($1,$2,$3,$4) returning id', [fields.version.trim(), (fields.notes || '').trim(), filename, kind]);
@@ -224,7 +225,7 @@ app.post('/api/admin/upload', needAdmin, (req, res) => {
     job.catch(() => {});
   });
   bb.on('close', async () => {
-    if (!job) return res.status(400).json({ error: 'need version + file (.exe/.msi/.zip for app, .zip/.crx/.7z for extension)' });
+    if (!job) return res.status(400).json({ error: 'need version + file (.exe/.msi/.zip for app, .apk for android, .zip/.crx/.7z for extension)' });
     try { res.json({ ok: true, id: await job }); }
     catch (e) {
       console.error(e);
